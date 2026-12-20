@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glyphbeat challenge</title>
+<meta property="og:title" content="Thách đấu Glyphbeat / Glyphbeat challenge">
+<meta property="og:image" content="https://hoanq.github.io/glyphbeat/c/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="robots" content="noindex">
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(#0B0F1A,#1A1238) fixed;color:#fff;margin:0;padding:32px 20px;line-height:1.5}
+main{max-width:520px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;font-size:26px;font-weight:800}
+h1{font-size:22px;margin:18px 0 4px}
+.sub{color:#D4CEE8;font-weight:600}
+.ghost{color:#C9AEFF;font-weight:700}
+.card{background:#1C1736;border:1px solid rgba(201,174,255,.14);border-radius:16px;padding:16px;margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(8,28px);grid-auto-rows:28px;gap:2px;margin:6px 0}
+.grid span{display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800}
+.u{color:#FF9C45}.l{color:#D4CEE8}.x{color:#FF9DB5}.n{color:#918AAE}
+svg.strip{width:100%;height:56px;display:block}
+.btns{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.btn{display:block;text-align:center;padding:14px;border-radius:12px;font-weight:800;text-decoration:none;color:#1B0A00;background:linear-gradient(#FF8F2A,#E06A00);border:0;font-size:17px;cursor:pointer}
+.q{color:#fff;background:#2E2656}
+.note{color:#D4CEE8;font-size:14px;min-height:20px;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+<div class="brand"><svg width="48" height="48" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#1C1240"/><g fill="none" stroke="#E86A00" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.6"><path d="M33 21A9 9 0 1 0 33 31M33 19V38C33 47 26 50 18 46M38 46C40 46 41 45 41 43V31"/><path d="M53 28V43M59 34V43" stroke-width="4.4"/></g><path d="M47 24V43" stroke="#FFB36B" stroke-width="4.4" stroke-linecap="round"/></svg><span>Glyphbeat</span></div>
+<h1 id="kind"></h1>
+<div id="tier" class="sub"></div>
+<div id="ghost" class="ghost"></div>
+<div id="friend" class="sub"></div>
+<div id="gridbox" class="card" hidden><div id="grid" class="grid" role="img"></div><div id="gridlabel" class="sub"></div><div id="melody" class="sub"></div></div>
+<div class="card" id="stripbox"><svg id="strip" class="strip" viewBox="0 0 320 56" role="img"></svg><div id="striplabel" class="sub"></div></div>
+<div class="btns" id="btns"></div>
+<div class="note" id="note" aria-live="polite"></div>
+</main>
+<script id="gb">
+"use strict";
+(function(){
+// Journey tier per zone at courses 1, 14, 27, 40 (JourneyRules.tierOf; checked by test/core/share_link_test.dart).
+var JT="0000001101111111112212221222222222222233223323332333333333333333";
+var TIERS=["easy","medium","hard","expert"];
+// TODO(owner, ASC step 8): App Store app id + provider id; never invent them.
+var ASC_APP_ID="6849861717",PROVIDER_ID="119249436";
+var WEB="https://hoanq.github.io/glyphbeat/c/#",PKG="vn.annam.glyphbeat";
+var T={
+en:{title:"Glyphbeat challenge",ghost:"Race your friend's ghost",friend:"Friend: {p} % · {stars} (from the sender)",open:"Open in Glyphbeat",copy:"Copy code",copied:"Copied. Open Glyphbeat › Enter code › Paste",invalid:"Invalid code",finish:"Finish the course to see your friend's run",tier:"{tier} · {mode}",grid:"Friend's grid",melody:"♪ {k}/{n} notes of the day's melody",
+daily:"Daily {d}",zone:"Zone {z} · course {n}",classic:"Classic",tour:"Tour",weekly:"Weekly challenge",workshop:"Workshop level",easy:"Easy",medium:"Medium",hard:"Hard",expert:"Expert"},
+vi:{title:"Thách đấu Glyphbeat",ghost:"Đua bóng ma của bạn bè",friend:"Bạn bè: {p} % · {stars} (theo người gửi)",open:"Mở trong Glyphbeat",copy:"Chép mã",copied:"Đã chép. Mở Glyphbeat › Nhập mã › Dán",invalid:"Mã không hợp lệ",finish:"Về đích để xem đường của bạn bè",tier:"{mode} · {tier}",grid:"Lưới của bạn bè",melody:"♪ {k}/{n} nốt giai điệu của ngày",
+daily:"Hằng ngày {d}",zone:"Khu {z} · đường chạy {n}",classic:"Cổ điển",tour:"Tour",weekly:"Thử thách tuần",workshop:"Màn Xưởng nhịp",easy:"Dễ",medium:"Vừa",hard:"Khó",expert:"Chuyên gia"}};
+function dec(s){try{return decodeURIComponent(s)}catch(e){return s}}
+function b36(s){return /^[0-9a-z]{1,6}$/i.test(s)?parseInt(s,36):null}
+function weeksIn(y){var d=new Date(Date.UTC(y,11,28)),t=new Date(d);t.setUTCDate(d.getUTCDate()+4-(d.getUTCDay()||7));var j=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-j)/864e5+1)/7)}
+// Same rules as GbCode.decode (lib/core/codes.dart).
+function code(s){var m;
+if(m=/^GBC([0-3])-([0-9A-Z]{1,6})$/.exec(s))return parseInt(m[2],36)>2147483647?null:{kind:"classic",tier:+m[1]};
+if(m=/^GBJ([1-9]\d?)\.([1-9]\d?)$/.exec(s)){var z=+m[1],n=+m[2];return z>16||n>40?null:{kind:"journey",z:z,n:n,tier:+JT[(z-1)*4+(n==40?3:Math.floor((n-1)/13))]}}
+if(m=/^GBD(\d{4})(\d{2})(\d{2})$/.exec(s)){var y=+m[1],mo=+m[2],d=+m[3],dt=new Date(Date.UTC(y,mo-1,d));if(dt.getUTCFullYear()!=y||dt.getUTCMonth()!=mo-1||dt.getUTCDate()!=d||y<2026||y>2099)return null;var wd=dt.getUTCDay();return{kind:"daily",d:d+"/"+mo+"/"+y,tier:[3,0,0,1,1,2,2][wd]}}
+if(m=/^GBW(\d{4})(\d{2})$/.exec(s)){var wy=+m[1],w=+m[2];return wy<2026||wy>2099||w<1||w>weeksIn(wy)?null:{kind:"weekly",tier:2}}
+if(m=/^GBT([0-9A-Z]{1,6})$/.exec(s))return parseInt(m[1],36)>2147483647?null:{kind:"tour"};
+if(m=/^GBX([0-9A-Z]+)$/.exec(s)){var p=m[1];if(p.length+3>220||p.length<3||(p.length-3)%2)return null;var body=p.slice(0,-2).toLowerCase(),h=7;for(var i=0;i<body.length;i++)h=(h*37+parseInt(body[i],36)+1)%1291;return h==parseInt(p.slice(-2),36)?{kind:"workshop"}:null}
+return null}
+// InputTrace.decode: holds [press, release] per segment.
+function trace(s){if(s==="")return null;var segs=[[]],t=0,tk=s.split(".");for(var i=0;i<tk.length;i++){var k=tk[i];if(k==="!"){segs.push([]);t=0;continue}
+if(k[0]==="_"){var r=b36(k.slice(1));if(r===null)return null;t+=r;continue}
+var st=k.split("*");if(st.length>2)return null;var n=st.length==2?b36(st[1]):1,hl=st[0].split(":");if(hl.length!=2||n===null||n<1||n>1e5)return null;
+var g=b36(hl[0]),l=b36(hl[1]);if(g===null||l===null||(n>1&&g+l==0))return null;for(var j=0;j<n;j++){var p=t+g;t=p+l;segs[segs.length-1].push([p,t]);if(t>432000)return null}}
+return segs.some(function(x){return x.length})?segs:null}
+function norm(s){var p=s.split("~");return[p[0].toUpperCase()].concat(p.slice(1).map(function(x){return x.toLowerCase()})).join("~")}
+function challenge(s){var p=s.split("~");if(p.length<2||p.length>3)return null;var c=code(p[0]),tr=trace(p[1]);if(!c||!tr)return null;
+if(c.kind==="tour"){if(p.length!=3||!/^p[0-2]{0,7}$/.test(p[2]))return null}else if(p.length==3)return null;c.trace=tr;c.payload=s;return c}
+function bare(s){var c=code(s.split("~")[0]);if(c)c.payload=s.split("~")[0];return c}
+function cands(text){var out=[],m,re=/\/c\/#|glyphbeat:\/\/c\//ig;while(m=re.exec(text)){out.push(dec(text.slice(m.index+m[0].length).split(/\s/)[0]).split(",")[0])}
+var r1=/GB[CJDWTX][0-9A-Z.\-]*~[0-9A-Z:*_!.]+(~P[0-2]{0,7})?/ig;while(m=r1.exec(text))out.push(m[0]);
+var r2=/\bGB[CJDWTX][0-9A-Z.\-]{1,220}/ig;while(m=r2.exec(text))out.push(m[0]);return out}
+function findWith(text,parse){var cs=cands(text);for(var i=0;i<cs.length;i++){var c=cs[i];for(var k=0;;k++){var v=parse(norm(c));if(v)return v;if(k==3||!c||".!,".indexOf(c[c.length-1])<0)break;c=c.slice(0,-1)}}return null}
+// Same order as the app: a challenge first, then a plain code.
+function find(text){return findWith(text,challenge)||findWith(text,bare)}
+function fields(text){var t=dec(text),f={},m;
+if(m=/[,(]s=(img|clip|txt|qr)\b/i.exec(t))f.s=m[1].toLowerCase();
+if(m=/,p=(\d{1,3})\b/.exec(t))f.p=Math.min(100,+m[1]);
+if(m=/,st=([0-3])\b/.exec(t))f.st=+m[1];
+if(m=/,m=(\d{1,2})\.(\d{1,2})\b/.exec(t))f.m=m[1]+"."+m[2];
+if((m=/,g=([^,\s]*)/.exec(t))&&/^[OAIoaix-]+$/.test(m[1]))f.g=m[1];
+return f}
+var WIDE={O:"Ｏ",A:"Ａ",I:"Ｉ",o:"ｏ",a:"ａ",i:"ｉ",x:"Ｘ","-":"・"};
+function wide(g){return g.split("").map(function(c){return WIDE[c]}).join("")}
+// GlyphStrip.count: a hold of >= 60 ticks is a bar.
+function marks(segs){var p=0,h=0;(segs||[]).forEach(function(s){s.forEach(function(x){x[1]-x[0]>=60?h++:p++})});return[p,h]}
+function stars(n){var s="";for(var i=0;i<3;i++)s+=i<n?"★":"☆";return s}
+function fmt(s,o){return s.replace(/\{(\w+)\}/g,function(_,k){return o[k]})}
+window.GB={find:find,fields:fields,wide:wide,marks:marks,tierName:function(c){return c&&c.tier!=null&&c.kind!=="tour"&&c.kind!=="workshop"?TIERS[c.tier]:null}};
+if(window.GB_TEST)return;
+
+var L=T[(navigator.language||"en").toLowerCase().indexOf("vi")===0?"vi":"en"];
+document.documentElement.lang=L===T.vi?"vi":"en";document.title=L.title;
+var hash=dec(location.hash.slice(1)),c=find("/c/#"+hash),f=fields(hash);
+var $=function(id){return document.getElementById(id)};
+var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/Android/.test(ua);
+var s=f.s||"txt",kinds={daily:"daily",weekly:"weekly",journey:"journey",classic:"classic",tour:"tour",workshop:"workshop"};
+var payload=c?c.payload:"",fieldsStr=c?hash.slice(hash.indexOf(payload)+payload.length):"",kind=c?kinds[c.kind]:"invalid";
+var appStore=function(mt){return"https://apps.apple.com/app/id"+ASC_APP_ID+"?pt="+PROVIDER_ID+"&ct="+kind+"_"+s+"&mt="+mt};
+var gbc=payload.length>1000?payload.split("~")[0]:payload;
+var play="https://play.google.com/store/apps/details?id="+PKG+"&referrer="+encodeURIComponent("gbc="+gbc+"&utm_source=share&utm_medium="+s+"&utm_campaign="+kind);
+function btn(label,href,quiet,onclick){var a=document.createElement(href?"a":"button");a.className="btn"+(quiet?" q":"");a.textContent=label;if(href)a.href=href;if(onclick)a.onclick=onclick;$("btns").appendChild(a)}
+if(!c){$("kind").textContent=L.invalid;$("stripbox").hidden=true;btn("App Store",appStore(8));btn("Google Play",play,true);return}
+var mode={daily:fmt(L.daily,{d:c.d}),journey:fmt(L.zone,{z:c.z,n:c.n}),classic:L.classic,tour:L.tour,weekly:L.weekly,workshop:L.workshop}[c.kind];
+$("kind").textContent=mode;
+var tn=window.GB.tierName(c);if(tn)$("tier").textContent=fmt(L.tier,{tier:L[tn],mode:mode});
+if(c.trace)$("ghost").textContent=L.ghost;
+if(f.p!=null||f.st!=null)$("friend").textContent=fmt(L.friend,{p:f.p!=null?f.p:"–",stars:f.st!=null?stars(f.st):""});
+if(f.g){$("gridbox").hidden=false;var w=wide(f.g),gb=$("grid");gb.setAttribute("aria-label",w);
+for(var i=0;i<w.length;i++){var sp=document.createElement("span"),ch=f.g[i];sp.textContent=w[i];sp.className=/[OAI]/.test(ch)?"u":/[oai]/.test(ch)?"l":ch=="x"?"x":"n";gb.appendChild(sp)}
+$("gridlabel").textContent=L.grid}
+if(f.m){$("gridbox").hidden=false;var km=f.m.split(".");$("melody").textContent=fmt(L.melody,{k:km[0],n:km[1]})}
+// Rhythm strip (GlyphStrip, reduced): press = o, hold = long bar, spaced by tick.
+var svg=$("strip"),NS="http://www.w3.org/2000/svg";
+function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e}
+el("line",{x1:0,y1:40,x2:320,y2:40,stroke:"rgba(233,226,255,.35)","stroke-width":1});
+if(c.trace){var hs=[].concat.apply([],c.trace),end=hs.length?hs[hs.length-1][1]:1;
+hs.forEach(function(x){var a=6+x[0]/end*308,b=6+x[1]/end*308;if(x[1]-x[0]>=60)el("rect",{x:a,y:24,width:Math.max(4,b-a),height:8,rx:4,fill:"#E86A00"});else el("circle",{cx:a,cy:28,r:4,fill:"none",stroke:"#E86A00","stroke-width":2})});
+svg.setAttribute("aria-label",marks(c.trace).join(" / "))}
+else{var nb=f.g?f.g.length:8;for(var j=0;j<nb;j++){var t=el("text",{x:6+j*(308/nb),y:34,fill:"#918AAE","font-size":16});t.textContent="・"}$("striplabel").textContent=L.finish}
+var link=WEB+payload+fieldsStr,scheme="glyphbeat://c/"+payload+fieldsStr;
+var intent="intent://c/"+payload+fieldsStr+"#Intent;scheme=glyphbeat;package="+PKG+";S.browser_fallback_url="+encodeURIComponent(play)+";end";
+function copy(){var done=function(){$("note").textContent=L.copied};
+if(navigator.clipboard)navigator.clipboard.writeText(link).then(done,function(){prompt(L.copy,link)});else prompt(L.copy,link)}
+if(ios){btn("App Store",appStore(8));btn(L.open,scheme,true);btn(L.copy,null,true,copy)}
+else if(android){btn(L.open,intent);btn("Google Play",play,true);btn(L.copy,null,true,copy)}
+else{btn("App Store",appStore(8));btn("Google Play",play,true);btn("Mac App Store",appStore(12),true);btn(L.copy,null,true,copy)}
+})();
+</script>
+</body>
+</html>
