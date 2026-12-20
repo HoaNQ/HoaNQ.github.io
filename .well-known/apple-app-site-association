@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["YMEQ25VY2Y.vn.annam.glyphbeat"],
+        "components": [{"/": "/glyphbeat/c/*"}]
+      }
+    ]
+  }
+}
