@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-title-en="Fenloop: a closed loop to draw" data-title-vi="Fenloop: vẽ một vòng khép kín">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fenloop: a closed loop to draw</title>
+  <meta name="description" content="Draw one closed loop. / Vẽ một vòng khép kín.">
+  <meta name="theme-color" content="#0F140C">
+  <meta property="og:title" content="Fenloop: a closed loop to draw">
+  <meta property="og:description" content="Draw one closed loop. / Vẽ một vòng khép kín.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://hoanq.github.io/fenloop/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+  <script src="../site.js"></script>
+  <script src="puzzle.js" defer></script>
+  <script src="page.js" defer></script>
+</head>
+<body class="wide" data-state="loading">
+<header>
+  <a class="brand" href="../"><img src="../icon.svg" width="36" height="36" alt="">Fenloop</a>
+  <div class="langs" role="group" aria-label="Language / Ngôn ngữ">
+    <button type="button" data-set-lang="en" lang="en" aria-label="English">EN</button>
+    <button type="button" data-set-lang="vi" lang="vi" aria-label="Tiếng Việt">VI</button>
+  </div>
+</header>
+<main>
+  <noscript><p class="card">This page needs JavaScript to draw the puzzle. The code is in the link, after the # sign.<br>Trang này cần JavaScript để vẽ câu đố. Mã câu nằm trong link, sau dấu #.</p></noscript>
+
+  <section class="card fenced challenge when loading" aria-hidden="true"></section>
+
+  <section class="card fenced challenge when ready">
+    <svg id="board" class="tray" aria-hidden="true"></svg>
+    <div class="info">
+      <div>
+        <p class="kicker"><span class="en">Challenge from a friend</span><span class="vi">Thử thách từ bạn bè</span></p>
+        <h1 id="name"><span class="en"></span><span class="vi"></span></h1>
+        <p id="level" class="level"><span class="en"></span><span class="vi"></span></p>
+        <p id="time" class="time"><span class="en"></span><span class="vi"></span></p>
+      </div>
+      <p><span class="en">Draw one closed loop. A number = how many of its sides are fence.</span><span class="vi">Vẽ một vòng khép kín. Số trong ô = số cạnh thuộc vòng.</span></p>
+      <div class="code">
+        <code id="code"></code>
+        <button id="copy" class="button second" type="button"><span class="en">Copy code</span><span class="vi">Sao chép mã</span></button>
+        <span role="status"><span id="copied" hidden><span class="en">Code copied</span><span class="vi">Đã chép mã</span></span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="card challenge when none">
+    <div>
+      <h1><span class="en">No puzzle code found</span><span class="vi">Không thấy mã câu</span></h1>
+      <p><span class="en">Check the code with the sender. A code looks like <code>FL-J05-13</code> or <code>7x7:c0a1…</code>.</span><span class="vi">Kiểm lại mã với người gửi. Mã có dạng <code>FL-J05-13</code> hoặc <code>7x7:c0a1…</code>.</span></p>
+    </div>
+  </section>
+
+  <section class="card challenge when failed">
+    <div>
+      <h1><span class="en">The puzzle did not load</span><span class="vi">Chưa tải được câu đố</span></h1>
+      <p><span class="en">Check the connection, then try again.</span><span class="vi">Kiểm tra mạng rồi thử lại.</span></p>
+    </div>
+    <div><button id="retry" class="button" type="button"><span class="en">Try again</span><span class="vi">Thử lại</span></button></div>
+  </section>
+
+  <section class="after">
+    <h2 class="how"><span class="en">Play it in Fenloop</span><span class="vi">Chơi câu này trong Fenloop</span></h2>
+    <p class="how muted"><span class="en">Copy the code, open Fenloop, then choose Enter a code.</span><span class="vi">Sao chép mã, mở Fenloop, rồi chọn Nhập mã.</span></p>
+    <div id="stores" class="stores"></div>
+  </section>
+</main>
+<footer>
+  <a href="../"><span class="en">Support</span><span class="vi">Hỗ trợ</span></a>
+  <a href="../privacy/"><span class="en">Privacy policy</span><span class="vi">Chính sách quyền riêng tư</span></a>
+</footer>
+</body>
+</html>

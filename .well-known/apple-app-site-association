@@ -4,6 +4,10 @@
       {
         "appIDs": ["YMEQ25VY2Y.vn.annam.glyphbeat"],
         "components": [{"/": "/glyphbeat/c/*"}]
+      },
+      {
+        "appIDs": ["YMEQ25VY2Y.vn.annam.fenloop"],
+        "components": [{"/": "/fenloop/c/*"}]
       }
     ]
   }
