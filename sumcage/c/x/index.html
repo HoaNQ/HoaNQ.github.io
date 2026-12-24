@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-hLk5uwnY9LHTAsb7fhpZYL7priSuWmvlxjZP6wJBMSY='; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Sumcage · Killer X</title>
+<meta name="description" content="A friend sent you a Killer Sudoku puzzle. Bạn bè gửi bạn một câu Killer Sudoku.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sumcage">
+<meta property="og:title" content="Sumcage · Killer X">
+<meta property="og:description" content="A friend sent you a Killer Sudoku puzzle. Bạn bè gửi bạn một câu Killer Sudoku.">
+<meta property="og:url" content="https://hoanq.github.io/sumcage/c/x/">
+<meta property="og:image" content="https://hoanq.github.io/sumcage/c/x/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sumcage, Killer X">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;background:#0B0E17 radial-gradient(#1C1D2B 1px,transparent 1.3px) 0 0/20px 20px;color:#fff;font:17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:20px 20px 40px}
+h1,h2,h3,p,ul{margin:0}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:24px;line-height:1.25;text-wrap:balance}
+h3{font-size:18px;line-height:1.3}
+a{color:#FFC9F5;text-underline-offset:3px}
+:focus-visible{outline:3px solid #A99BFF;outline-offset:3px}
+code{font:600 15px ui-monospace,Menlo,Consolas,monospace;color:#D9CCE6;overflow-wrap:anywhere}
+.top{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;margin-bottom:28px}
+.top a{color:#fff;text-decoration:none;display:flex;align-items:center;gap:12px}
+.top img{display:block}
+.lang{margin-left:auto;font:inherit;font-weight:600;font-size:15px;line-height:1;color:#FFC9F5;background:none;border:0;padding:14px 0 14px 14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.top a.lang{color:#FFC9F5;display:block;text-decoration:underline}
+.sub{color:#D9CCE6}
+.small{color:#B3A7C4;font-size:15px}
+.card{position:relative;padding:18px;background:#5B5070;clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%);isolation:isolate}
+.card:before{content:"";position:absolute;inset:1px;z-index:-1;background:#13111B;clip-path:polygon(0 0,100% 0,100% calc(100% - 15.6px),calc(100% - 15.6px) 100%,0 100%)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{flex:1 1 150px;min-height:52px;display:flex;align-items:center;justify-content:center;padding:12px 18px;border:0;font:inherit;font-weight:700;line-height:1.2;color:#fff;text-align:center;text-decoration:none;cursor:pointer;background:#332B40;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%)}
+.btn:hover{background:#40364F}
+.btn.main{background:#A3128F;flex-basis:100%}
+.btn.main:hover{background:#B8169F}
+.btn:focus-visible{outline-offset:-5px;outline-color:#fff}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid #3A3349;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;color:#B3A7C4}
+.two{display:grid;gap:28px}
+.col{display:grid;gap:18px;align-content:start}
+.puzzle{display:flex;gap:16px;align-items:center}
+.puzzle svg{flex:none}
+.friend{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:14px}
+.friend b{font-size:20px;font-variant-numeric:tabular-nums}
+#band{display:block;width:100%;height:auto;margin-bottom:8px}
+.warn{color:#FF9C96}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}.solo .two{grid-template-columns:minmax(0,620px)}}
+</style>
+</head>
+<body class="solo" data-letter="X">
+<main>
+<header class="top"><a href="../../"><img src="../../favicon.png" width="40" height="40" alt="">Sumcage</a><button class="lang" id="lang" type="button" hidden></button></header>
+<div class="two">
+<section class="col" id="challenge" hidden>
+<h1 data-t="title"></h1>
+<div class="card">
+<div class="puzzle"><svg id="thumb" width="72" height="72" viewBox="0 0 56 56" aria-hidden="true"></svg><div><h2 id="name"></h2><p class="sub" id="what"></p><p class="small" id="day"></p><p><code id="code"></code></p></div></div>
+</div>
+<div class="card" id="friend" hidden>
+<div class="friend"><span class="sub" data-t="friend"></span><b id="score"></b></div>
+<svg id="band" viewBox="0 0 320 88" role="img" hidden></svg>
+<p class="small" id="bandnote" data-t="bandnote" hidden></p>
+</div>
+</section>
+<section class="col">
+<h1 id="intro" data-t="intro">Killer Sudoku, four ways</h1>
+<p id="bad" class="warn" data-t="bad" role="status" hidden></p>
+<p class="sub" data-t="hook">Every puzzle free. No ads interrupt your solve.</p>
+<div class="btns"><a class="btn main" id="open" data-t="open" hidden></a><a class="btn" data-store="play" data-base="https://play.google.com/store/apps/details?id=vn.annam.sumcage" href="https://play.google.com/store/apps/details?id=vn.annam.sumcage">Google Play</a><button class="btn" id="copy" type="button" data-t="copy" hidden></button></div>
+<p class="small" id="note" role="status"></p>
+<h2 id="rulename">Killer X</h2>
+<p class="sub" id="rule">Killer Sudoku where both diagonals hold each digit once too.</p>
+</section>
+</div>
+<footer><a href="../../" data-t="site">About Sumcage</a><a id="privacy" href="../../privacy/" data-t="privacy">Privacy</a></footer>
+</main>
+<script>"use strict";
+(function () {
+var D = {"stages":[["First Latch","Chốt Đầu Tiên","K","4E4M6E6M"],["Tag Bench","Bàn Thẻ Số","K","6E6M6M6H"],["Spool Room","Phòng Cuộn Dây","K","6M6H6H6X"],["Crossbar","Thanh Giằng","X","6E6M6H6X"],["Mesh Hall","Sảnh Lưới","K","9E9E9E9M"],["Loom","Khung Dệt","K","9E9M9M9M"],["Solder Line","Tuyến Hàn","K","9M9M9H9H"],["Kiln","Lò Nung","K","9M9H9H9X"],["Wire Vault","Hầm Dây","K","9H9H9X9X"],["Truss","Giàn Chéo","X","9E9E9M9M"],["Pliers Row","Dãy Kìm","X","9M9M9H9H"],["X Beacon","Hải Đăng X","X","9H9H9X9X"],["Offcuts","Mảnh Dây","J","9E9E9M9M"],["Inlay","Khảm Dây","J","9M9M9H9H"],["Labyrinth","Mê Cung Dây","J","9H9H9X9X"],["Grand Aviary","Lồng Lớn","Z","9E9M9H9X"]],"week":["K6M","K9E","X9M","K9H","J9M","X9H","Z9H"],"epoch":"2026-12-28","quick":{"K4":"EM","K6":"EMHX","K9":"EMHX","X6":"EMHX","X9":"EMHX","J9":"EMHX","Z9":"EMHX"},"site":"https://hoanq.github.io/sumcage","pkg":"vn.annam.sumcage","pt":"","rules":{"K":"Killer","X":"Killer X","J":"Jigsaw Killer","Z":"Jigsaw Killer X"},"t":{"en":{"self":"English","title":"A friend sent you a puzzle","intro":"Killer Sudoku, four ways","hook":"Every puzzle free. No ads interrupt your solve.","bad":"This link is not complete. Ask your friend to send it again. Until then, this is the game:","friend":"Friend","bandnote":"Cages closed in each eighth of the solve.","band":"Cages closed in each eighth of your friend’s solve","open":"Open in Sumcage","copy":"Copy link","copied":"Link copied. In Sumcage, tap Paste.","daily":"Daily","opens":"Opens on","pasted":"A puzzle code","hint":"hint","hints":"hints","site":"About Sumcage","privacy":"Privacy","grades":{"E":"Easy","M":"Medium","H":"Hard","X":"Expert"},"how":{"ios":"New to Sumcage? Copy the link, install the app, then tap Paste.","mac":"New to Sumcage? Copy the link, install the app, then choose Paste.","android":"New to Sumcage? Install it from Google Play with the button above. The puzzle comes along.","other":"Sumcage plays on iPhone, iPad, Mac and Android. Open this link there."},"rules":{"K":"Every row, column and box holds each digit once. The digits in a cage add up to its tag, and none repeats in a cage.","X":"Killer Sudoku where both diagonals hold each digit once too.","J":"Killer Sudoku where free-form regions replace the boxes.","Z":"Killer Sudoku with free-form regions, and both diagonals hold each digit once too."}},"vi":{"self":"Tiếng Việt","title":"Bạn bè gửi bạn một câu đố","intro":"Killer Sudoku với bốn luật","hook":"Mọi câu miễn phí. Không quảng cáo xen ngang khi giải.","bad":"Link này chưa đủ. Hãy nhờ bạn bè gửi lại. Trong lúc chờ, đây là trò chơi:","friend":"Bạn bè","bandnote":"Số lồng đóng trong từng phần tám lượt giải.","band":"Số lồng đóng trong từng phần tám lượt giải của bạn bè","open":"Mở trong Sumcage","copy":"Sao chép link","copied":"Đã sao chép link. Trong Sumcage, hãy bấm Dán.","daily":"Hằng ngày","opens":"Mở vào","pasted":"Một mã câu đố","hint":"gợi ý","hints":"gợi ý","site":"Giới thiệu Sumcage","privacy":"Quyền riêng tư","grades":{"E":"Dễ","M":"Vừa","H":"Khó","X":"Chuyên gia"},"how":{"ios":"Chưa có Sumcage? Sao chép link, cài app, rồi bấm Dán.","mac":"Chưa có Sumcage? Sao chép link, cài app, rồi chọn Dán.","android":"Chưa có Sumcage? Cài từ Google Play bằng nút ở trên. Câu đố sẽ đi cùng.","other":"Sumcage chơi trên iPhone, iPad, Mac và Android. Hãy mở link này ở đó."},"rules":{"K":"Mỗi hàng, cột và khối chứa đủ các số, mỗi số một lần. Các số trong lồng cộng lại bằng số trên thẻ, và không lặp trong lồng.","X":"Killer Sudoku có thêm hai đường chéo, mỗi đường cũng chứa đủ các số.","J":"Killer Sudoku với vùng hình tự do thay cho khối.","Z":"Killer Sudoku với vùng hình tự do, và hai đường chéo cũng chứa đủ các số."}}}};
+// Reading a link: the same rules as lib/game/share_code.dart and parseCode in lib/core/puzzle.dart.
+// Everything after # comes from outside. No lookbehind: Safari learned it late.
+var VIA = ["txt", "img", "clip", "qr"];
+function decode(s) {
+return s.replace(/%(21|23|26|2c|3b|3d|5f|7e)/gi, function (_, h) { return String.fromCharCode(parseInt(h, 16)); });
+}
+function sum(v) { return v.reduce(function (a, b) { return a + b; }, 0); }
+function result(fields, cages) {
+var map = Object.create(null), r = {};
+fields.split("&").forEach(function (f) { var i = f.indexOf("="); if (i > 0) map[f.slice(0, i)] = f.slice(i + 1); });
+function number(key, most) { return /^\d{1,6}$/.test(map[key] || "") && +map[key] <= most ? +map[key] : null; }
+r.t = number("t", 999999) || null;
+r.h = number("h", 999);
+var g = (map.g || "").split(".");
+if (g.length === 8 && g.every(function (x) { return /^\d{1,2}$/.test(x); })) {
+g = g.map(Number);
+if (cages ? sum(g) === cages : sum(g) >= 1 && sum(g) <= 81) r.g = g;
+}
+r.s = (/(?:^|&)s=([a-z]+)/.exec(fields) || [])[1];
+if (VIA.indexOf(r.s) < 0) r.s = null;
+return r;
+}
+function daily(s) {
+var d = new Date(Date.UTC(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6)));
+if (isNaN(d) || d.toISOString().slice(0, 10).replace(/-/g, "") !== s) return null;
+var n = Math.round((d - Date.parse(D.epoch)) / 864e5) + 1, c = D.week[(d.getUTCDay() + 6) % 7];
+return n < 1 ? null : { kind: "daily", rule: c[0], n: +c[1], grade: c[2], day: d, number: n };
+}
+function level(s) {
+var a = +s.slice(0, 2) - 1, b = +s.slice(3), st = D.stages[a];
+if (!st || b < 1 || b > 40) return null;
+var c = st[3].substr((b - 1) / 10 << 1, 2);
+return { kind: "journey", rule: st[2], n: +c[0], grade: c[1], stage: a, level: b };
+}
+function quick(s) {
+if ((D.quick[s.slice(0, 2)] || "").indexOf(s[2]) < 0 || s.slice(4, 7) === "000" || s[8] > "7") return null;
+return { kind: "quick", rule: s[0], n: +s[1], grade: s[2] };
+}
+// Run-length field: a-z = empty cells, a number = a value, _ between two numbers.
+function unpack(s) {
+if (!/^(?:[a-z]|(?:[1-9]\d?)(?:_[1-9]\d?)*(?=[a-z]|$))+$/.test(s)) return null;
+var out = [];
+(s.match(/[a-z]|\d+/g)).forEach(function (x) {
+if (x >= "a") for (var i = x.charCodeAt(0) - 96; i--;) out.push(0); else out.push(+x);
+});
+return out;
+}
+function board(task, rule) {
+var f = task.split(";"), four = f.length === 4;
+if (task.length > 1000 || f.length !== 3 && !four || rule && four !== (rule === "J" || rule === "Z")) return null;
+var givens = unpack(f[0]), sums = unpack(f[f.length - 1]), n = givens && { 16: 4, 36: 6, 81: 9 }[givens.length];
+if (!n || !sums || sums.length !== n * n || givens.some(function (v) { return v > n; })) return null;
+function ids(s) {
+var v = s.split(",");
+return v.length === n * n && v.every(function (x) { return /^[1-9]\d?$/.test(x) && +x <= n * n; }) ? v : null;
+}
+// Groups of at most n cells ([all]: exactly n), each in one piece.
+function whole(v, all) {
+return v && v.every(function (id, i) {
+if (v.indexOf(id) !== i) return true;
+var todo = [i], seen = {}, size = 0, c;
+seen[i] = 1;
+while (todo.length) {
+c = todo.pop();
+size++;
+[c - n, c + n, c % n ? c - 1 : -1, (c + 1) % n ? c + 1 : -1].forEach(function (d) {
+if (v[d] === id && !seen[d]) { seen[d] = 1; todo.push(d); }
+});
+}
+return size === v.filter(function (x) { return x === id; }).length && (all ? size === n : size <= n);
+});
+}
+var cages = ids(f[f.length - 2]);
+if (!whole(cages) || four && !whole(ids(f[1]), true)) return null;
+// One sum per cage, on its first cell.
+if (sums.some(function (v, i) { return v > 0 !== (cages.indexOf(cages[i]) === i) || v > n * (n + 1) / 2; })) return null;
+return { kind: "code", rule: rule, n: n, cages: sums.filter(Boolean).length };
+}
+function find(text) {
+if (text.length > 20000) return null;
+var t = decode(text), m, c;
+function at(c, code, end) {
+var f = /^~([a-z0-9=&.]{1,120})/i.exec(t.slice(end, end + 130));
+c.code = code;
+c.r = result(f ? f[1].toLowerCase() : "", c.cages);
+return c;
+}
+var short = /(^|[^a-z0-9])SC([DJQ])(\d{8}|\d{2}\.\d{2}|[KXJZ]\d[EMHX]\.\d{3}\.\d)(?!\w|\.\w)/gi;
+while ((m = short.exec(t))) {
+var kind = m[2].toUpperCase(), rest = m[3].toUpperCase();
+c = kind === "D" ? /^\d{8}$/.test(rest) && daily(rest) : kind === "J" ? /^\d\d\.\d\d$/.test(rest) && level(rest) : /^[A-Z]/.test(rest) && quick(rest);
+if (c) return at(c, "SC" + kind + rest, m.index + m[0].length);
+}
+m = /SCT([KXJZ])!([a-z0-9_,;]{1,1000})/i.exec(t);
+var rule = m && m[1].toUpperCase();
+if (!m) m = /(^|[^a-z0-9_])([a-z0-9_]{1,200};[0-9,]{1,300};(?:[0-9,]{1,300};)?[a-z0-9_]{1,300})/.exec(t);
+if (!m) return null;
+var task = m[2].toLowerCase().replace(/[_,;]+$/, "");
+c = board(task, rule);
+return c && at(c, (rule ? "SCT" + rule + "!" : "") + task, t.toLowerCase().indexOf(task) + task.length);
+}
+function fields(r, via) {
+var f = [];
+if (r.t !== null) f.push("t=" + r.t);
+if (r.h !== null) f.push("h=" + r.h);
+if (r.g) f.push("g=" + r.g.join("."));
+if (via) f.push("s=" + via);
+return f.length ? "~" + f.join("&") : "";
+}
+// The `scc` part is read by LinksPlugin.kt: its own & and = must not end it.
+function playLink(c) {
+var ref = "utm_source=share&utm_medium=" + (c && c.r.s || "link") + "&utm_campaign=" + (c ? c.kind : "intro");
+if (c) ref = "scc=" + (c.code + fields(c.r, c.r.s)).replace(/&/g, "%26").replace(/=/g, "%3D") + "&" + ref;
+return "https://play.google.com/store/apps/details?id=" + D.pkg + "&referrer=" + encodeURIComponent(ref);
+}
+window.Sumcage = { find: find, fields: fields, playLink: playLink };
+
+var $ = function (id) { return document.getElementById(id); }, NS = "http://www.w3.org/2000/svg";
+var ua = navigator.userAgent, touchMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+var os = /iPhone|iPad|iPod/.test(ua) || touchMac ? "ios" : /Android/.test(ua) ? "android" : /Macintosh/.test(ua) ? "mac" : "";
+var lang = /^vi/i.test((navigator.languages || [])[0] || navigator.language || "") ? "vi" : "en", now;
+function put(id, text) { $(id).textContent = text; $(id).hidden = !text; }
+function svg(parent, tag, attrs) {
+var e = document.createElementNS(NS, tag);
+for (var k in attrs) e.setAttribute(k, attrs[k]);
+return parent.appendChild(e);
+}
+function clock(s) {
+function two(v) { return (v < 10 ? "0" : "") + v; }
+return s < 3600 ? Math.floor(s / 60) + ":" + two(s % 60) : Math.floor(s / 3600) + ":" + two(Math.floor(s % 3600 / 60)) + ":" + two(s % 60);
+}
+function drawBand(g) {
+// PaceBandPainter in lib/ui/parts.dart; low columns stand on the line here.
+var b = $("band"), h = 64, rung = Math.min(15, h / Math.max.apply(0, g));
+b.textContent = "";
+g.forEach(function (v, i) {
+var x = i * 40 + 3, j, y;
+svg(b, "path", { d: "M" + x + " " + (h + 2) + "h34", stroke: "#7B6F92", "stroke-width": 1.5 });
+for (j = 0; j < v; j++) {
+y = h - (j + 1) * rung + 1.5;
+if (rung >= 5) svg(b, "rect", { x: x, y: y, width: 34, height: rung - 3, rx: 1.5, fill: "none", stroke: "#FF30E0", "stroke-width": 1.5 });
+else svg(b, "path", { d: "M" + x + " " + y + "h34", stroke: "#FF30E0", "stroke-width": Math.min(2, rung * .7) });
+}
+svg(b, "text", { x: x + 17, y: h + 19, fill: "#D9CCE6", "font-size": 13, "font-weight": 600, "text-anchor": "middle" }).textContent = v;
+});
+b.setAttribute("aria-label", D.t[lang].band + ": " + g.join(", "));
+}
+function drawThumb(rule) {
+// RuleIcon in lib/ui/parts.dart.
+var b = $("thumb"), X = rule === "X" || rule === "Z", J = rule === "J" || rule === "Z";
+b.textContent = "";
+function path(d, a) { a.d = d; a.fill = a.fill || "none"; svg(b, "path", a); }
+path("M.5 .5h55v55h-55z", { fill: "#1A1622", stroke: "#5B5070" });
+if (X) path("M0 0L56 56M56 0L0 56", { stroke: "#B3A7C4", "stroke-width": 1.25 });
+if (J) path("M37.33 0V18.67H18.67V37.33H37.33V56", { stroke: "#D9CCE6", "stroke-width": 2.5 });
+path("M15 3L12.67 3Q15.67 3 15.67 6L15.67 18.67Q15.67 21.67 18.67 21.67L31.33 21.67Q34.33 21.67 34.33 24.67L34.33 31.33Q34.33 34.33 31.33 34.33L6 34.33Q3 34.33 3 31.33L3 11", { stroke: "#fff", "stroke-width": 1.6, "stroke-dasharray": "3 2" });
+path("M1.5 1.5H14.5V7.5L11.5 10.5H1.5Z", { fill: "#0B0E17", stroke: "#fff", "stroke-width": .8 });
+}
+function show() {
+var raw = location.hash.slice(1), c = find(raw), T = D.t[lang], page = document.body.dataset.letter;
+now = c;
+document.documentElement.lang = lang;
+document.querySelectorAll("[data-t]").forEach(function (e) { e.textContent = T[e.dataset.t]; });
+put("lang", D.t[lang === "vi" ? "en" : "vi"].self);
+$("lang").lang = lang === "vi" ? "en" : "vi";
+$("privacy").href = "../../privacy/#" + lang;
+$("challenge").hidden = !c;
+$("intro").hidden = !!c;
+$("bad").hidden = !!c || !raw;
+$("copy").hidden = !c;
+$("open").hidden = !c || !os;
+document.body.className = c ? "" : "solo";
+var rule = c ? c.rule || "" : page, via = c && c.r.s || "link", kind = c ? c.kind : "intro";
+put("rulename", rule ? D.rules[rule] : "Killer Sudoku");
+put("rule", T.rules[rule || "K"]);
+put("note", c ? T.how[os] || T.how.other : "");
+document.querySelectorAll("[data-store]").forEach(function (a) {
+a.href = a.dataset.store === "play" ? playLink(c) :
+a.dataset.base + (D.pt ? "?pt=" + D.pt + "&ct=" + kind + "_" + via + "&mt=" + (a.dataset.store === "mac" ? 12 : 8) : "");
+a.style.order = a.dataset.store === { ios: "ios", android: "play", mac: "mac" }[os] ? 0 : 1;
+});
+$("copy").style.order = 2;
+if (!c) return;
+put("name", (D.rules[c.rule] || "Killer Sudoku") + " " + c.n + "×" + c.n);
+var grade = T.grades[c.grade], late = c.day && c.day > Date.now();
+put("what", c.kind === "daily" ? T.daily + " #" + c.number + " · " + grade :
+c.kind === "journey" ? D.stages[c.stage][lang === "vi" ? 1 : 0] + " " + c.level + " · " + grade :
+c.kind === "quick" ? grade : T.pasted);
+put("day", c.day ? (late ? T.opens + " " : "") + new Intl.DateTimeFormat(lang === "vi" ? "vi" : "en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(c.day) : "");
+put("code", c.code.length > 60 ? c.code.slice(0, 57) + "…" : c.code);
+drawThumb(c.rule || "K");
+var s = [];
+if (c.r.t !== null) s.push(clock(c.r.t));
+if (c.r.h !== null) s.push(c.r.h + " " + (c.r.h === 1 ? T.hint : T.hints));
+put("score", s.join(" · "));
+$("friend").hidden = !s.length && !c.r.g;
+$("bandnote").hidden = !c.r.g;
+if (c.r.g) drawBand(c.r.g);
+$("band").toggleAttribute("hidden", !c.r.g);
+var part = c.code + fields(c.r, c.r.s);
+$("open").href = os === "android" ? "intent://c/" + part + "#Intent;scheme=sumcage;package=" + D.pkg + ";S.browser_fallback_url=" + encodeURIComponent(playLink(c)) + ";end" : "sumcage://c/" + part;
+}
+function link() { return D.site + "/c/" + (now.rule || document.body.dataset.letter).toLowerCase() + "/#" + now.code + fields(now.r, now.r.s); }
+$("lang").onclick = function () { lang = lang === "vi" ? "en" : "vi"; show(); };
+$("copy").onclick = function () {
+var text = link(), T = D.t[lang];
+function byHand() {
+var a = document.createElement("textarea");
+a.value = text;
+document.body.appendChild(a).select();
+var ok = document.execCommand("copy");
+a.remove();
+put("note", ok ? T.copied : text);
+}
+if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { put("note", T.copied); }, byHand);
+else byHand();
+};
+window.addEventListener("hashchange", show);
+show();
+})();</script>
+</body>
+</html>

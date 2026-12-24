@@ -23,5 +23,20 @@
         "79:55:C5:D3:C7:D0:BC:E1:B5:B6:07:A0:3C:9F:04:A5:A7:47:1C:57:78:8D:2D:BD:9B:CA:6A:B2:BC:08:28:4D"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "vn.annam.sumcage",
+      "sha256_cert_fingerprints": [
+        "A2:05:D8:B1:3B:E9:3E:70:61:B5:CC:3C:A2:F0:53:39:E4:73:63:D1:55:FC:8E:DB:2C:0E:76:93:2D:17:3A:88",
+        "11:A0:66:20:F3:0E:AB:3B:A8:4A:D0:08:F6:BF:F3:1C:18:7F:06:74:53:F7:FA:79:30:75:A3:12:B8:80:2F:EE",
+        "95:BF:24:97:97:EC:3D:98:3E:4A:63:57:93:4B:85:8B:DE:BD:4D:55:E6:BD:2B:6A:FB:4F:0E:D9:A6:CC:7A:EA",
+        "BD:E6:FA:78:04:63:83:17:D7:FD:4D:54:FD:98:C3:E1:A8:19:56:70:F2:C9:65:E6:05:EB:1D:92:8B:89:17:A0"
+      ]
+    }
   }
 ]

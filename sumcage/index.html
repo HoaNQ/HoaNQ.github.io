@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-qZ2nHSNb0aCFKdqQrLbe2SinrKpspsqM6vcZ3DYR1z0='; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sumcage: Killer Sudoku</title>
+<meta name="description" content="Every puzzle free. No ads interrupt your solve. Mọi câu miễn phí. Không quảng cáo xen ngang khi giải.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sumcage: Killer Sudoku">
+<meta property="og:description" content="Every puzzle free. No ads interrupt your solve. Mọi câu miễn phí. Không quảng cáo xen ngang khi giải.">
+<meta property="og:url" content="https://hoanq.github.io/sumcage/">
+<meta property="og:image" content="https://hoanq.github.io/sumcage/c/k/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;background:#0B0E17 radial-gradient(#1C1D2B 1px,transparent 1.3px) 0 0/20px 20px;color:#fff;font:17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:20px 20px 40px}
+h1,h2,h3,p,ul{margin:0}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:24px;line-height:1.25;text-wrap:balance}
+h3{font-size:18px;line-height:1.3}
+a{color:#FFC9F5;text-underline-offset:3px}
+:focus-visible{outline:3px solid #A99BFF;outline-offset:3px}
+code{font:600 15px ui-monospace,Menlo,Consolas,monospace;color:#D9CCE6;overflow-wrap:anywhere}
+.top{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;margin-bottom:28px}
+.top a{color:#fff;text-decoration:none;display:flex;align-items:center;gap:12px}
+.top img{display:block}
+.lang{margin-left:auto;font:inherit;font-weight:600;font-size:15px;line-height:1;color:#FFC9F5;background:none;border:0;padding:14px 0 14px 14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.top a.lang{color:#FFC9F5;display:block;text-decoration:underline}
+.sub{color:#D9CCE6}
+.small{color:#B3A7C4;font-size:15px}
+.card{position:relative;padding:18px;background:#5B5070;clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%);isolation:isolate}
+.card:before{content:"";position:absolute;inset:1px;z-index:-1;background:#13111B;clip-path:polygon(0 0,100% 0,100% calc(100% - 15.6px),calc(100% - 15.6px) 100%,0 100%)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{flex:1 1 150px;min-height:52px;display:flex;align-items:center;justify-content:center;padding:12px 18px;border:0;font:inherit;font-weight:700;line-height:1.2;color:#fff;text-align:center;text-decoration:none;cursor:pointer;background:#332B40;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%)}
+.btn:hover{background:#40364F}
+.btn.main{background:#A3128F;flex-basis:100%}
+.btn.main:hover{background:#B8169F}
+.btn:focus-visible{outline-offset:-5px;outline-color:#fff}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid #3A3349;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;color:#B3A7C4}
+section{margin-bottom:56px}
+.hero{display:grid;gap:32px;align-items:center}
+.hero img{width:100%;height:auto;max-width:483px;border:1.5px solid #6B6180}
+.col{display:grid;gap:16px;align-content:start}
+.big{font-size:21px;line-height:1.4;font-weight:600;color:#FFC9F5}
+.hero .btn{flex:0 1 220px;background:#A3128F}.hero .btn:hover{background:#B8169F}
+.rules{list-style:none;padding:0;margin-top:20px;display:grid;gap:22px 40px}
+.rules li{display:flex;gap:16px;align-items:center}.rules svg{flex:none}
+.points{display:grid;gap:26px 40px;border-top:1px solid #3A3349;padding-top:32px}
+.points h3{margin-bottom:4px}
+.cost p{max-width:68ch;margin-top:10px}
+@media(min-width:760px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:56px;padding:20px 0}.rules,.points{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+<div data-l="en" lang="en">
+<header class="top"><a href="./"><img src="favicon.png" width="40" height="40" alt="">Sumcage</a><a class="lang" href="#vi" lang="vi">Tiếng Việt</a></header>
+<section class="hero"><div class="col"><h1>Sumcage: Killer Sudoku</h1><p class="big">Every puzzle free. No ads interrupt your solve.</p><p class="sub">Close every cage, then hear your solve open up as a short tune.</p><div class="btns"><a class="btn" href="https://play.google.com/store/apps/details?id=vn.annam.sumcage">Google Play</a></div></div><img src="board.svg" width="483" height="483" alt="A 6×6 Killer X board: dashed cages with their sums, two diagonals, some digits filled in"></section>
+<section><h2>Four rule sets, all about cages</h2><ul class="rules"><li><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><path d="M.5 .5h55v55h-55z" fill="#1A1622" stroke="#5B5070"/><path d="M15 3L12.67 3Q15.67 3 15.67 6L15.67 18.67Q15.67 21.67 18.67 21.67L31.33 21.67Q34.33 21.67 34.33 24.67L34.33 31.33Q34.33 34.33 31.33 34.33L6 34.33Q3 34.33 3 31.33L3 11" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 2"/><path d="M1.5 1.5H14.5V7.5L11.5 10.5H1.5Z" fill="#0B0E17" stroke="#fff" stroke-width=".8"/></svg><div><h3>Killer</h3><p class="sub">Rows, columns, boxes, and cages that add up to their tags.</p></div></li><li><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><path d="M.5 .5h55v55h-55z" fill="#1A1622" stroke="#5B5070"/><path d="M0 0L56 56M56 0L0 56" stroke="#B3A7C4" stroke-width="1.25"/><path d="M15 3L12.67 3Q15.67 3 15.67 6L15.67 18.67Q15.67 21.67 18.67 21.67L31.33 21.67Q34.33 21.67 34.33 24.67L34.33 31.33Q34.33 34.33 31.33 34.33L6 34.33Q3 34.33 3 31.33L3 11" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 2"/><path d="M1.5 1.5H14.5V7.5L11.5 10.5H1.5Z" fill="#0B0E17" stroke="#fff" stroke-width=".8"/></svg><div><h3>Killer X</h3><p class="sub">Both diagonals hold each digit once too.</p></div></li><li><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><path d="M.5 .5h55v55h-55z" fill="#1A1622" stroke="#5B5070"/><path d="M37.33 0V18.67H18.67V37.33H37.33V56" fill="none" stroke="#D9CCE6" stroke-width="2.5"/><path d="M15 3L12.67 3Q15.67 3 15.67 6L15.67 18.67Q15.67 21.67 18.67 21.67L31.33 21.67Q34.33 21.67 34.33 24.67L34.33 31.33Q34.33 34.33 31.33 34.33L6 34.33Q3 34.33 3 31.33L3 11" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 2"/><path d="M1.5 1.5H14.5V7.5L11.5 10.5H1.5Z" fill="#0B0E17" stroke="#fff" stroke-width=".8"/></svg><div><h3>Jigsaw Killer</h3><p class="sub">Free-form regions replace the boxes.</p></div></li><li><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><path d="M.5 .5h55v55h-55z" fill="#1A1622" stroke="#5B5070"/><path d="M0 0L56 56M56 0L0 56" stroke="#B3A7C4" stroke-width="1.25"/><path d="M37.33 0V18.67H18.67V37.33H37.33V56" fill="none" stroke="#D9CCE6" stroke-width="2.5"/><path d="M15 3L12.67 3Q15.67 3 15.67 6L15.67 18.67Q15.67 21.67 18.67 21.67L31.33 21.67Q34.33 21.67 34.33 24.67L34.33 31.33Q34.33 34.33 31.33 34.33L6 34.33Q3 34.33 3 31.33L3 11" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 2"/><path d="M1.5 1.5H14.5V7.5L11.5 10.5H1.5Z" fill="#0B0E17" stroke="#fff" stroke-width=".8"/></svg><div><h3>Jigsaw Killer X</h3><p class="sub">Free-form regions and both diagonals.</p></div></li></ul></section>
+<section class="points"><div><h3>Hints that explain</h3><p class="sub">17 techniques, each with a name. A hint shows where to look, lights up the cages and says why the step works.</p></div><div><h3>Sums at a glance</h3><p class="sub">Pick a cage and see the digit sets that still make its sum.</p></div><div><h3>Checked puzzles</h3><p class="sub">The solver checks each puzzle in the app: one solution, reached by logic.</p></div><div><h3>A new Daily every day</h3><p class="sub">The same puzzle for everyone, by UTC date. The rule changes through the week.</p></div><div><h3>Challenge a friend</h3><p class="sub">Send a link to the puzzle you just solved. Your friend plays the same board and compares time, hints and pace.</p></div><div><h3>At home on each screen</h3><p class="sub">iPhone, iPad and Android, and a native Mac app with a menu bar and full keyboard play. It works offline.</p></div></section>
+<section class="cost"><h2>What it costs</h2><p class="sub">The game is free. On iPhone, iPad and Android, ads appear on menu screens, and one can appear when you leave the Win screen without tapping Next. A video ad for an extra hint plays only if you ask. One purchase removes the ads and the limit on hints. The Mac app has no ads and no purchase.</p></section>
+<footer><a href="privacy/#en">Privacy</a><a href="creators/#en">For creators</a><span>Support: <a href="mailto:nguyenquanghoa@gmail.com">nguyenquanghoa@gmail.com</a></span></footer>
+</div>
+<div data-l="vi" lang="vi">
+<header class="top"><a href="./"><img src="favicon.png" width="40" height="40" alt="">Sumcage</a><a class="lang" href="#en" lang="en">English</a></header>
+<section class="hero"><div class="col"><h1>Sumcage: Sudoku Sát Thủ</h1><p class="big">Mọi câu miễn phí. Không quảng cáo xen ngang khi giải.</p><p class="sub">Khép từng lồng, rồi nghe lượt giải của bạn mở ra thành giai điệu ngắn.</p><div class="btns"><a class="btn" href="https://play.google.com/store/apps/details?id=vn.annam.sumcage">Google Play</a></div></div><img src="board.svg" width="483" height="483" alt="Bàn Killer X 6×6: các lồng nét đứt có tổng, hai đường chéo, một số ô đã điền"></section>
+<section><h2>Bốn luật, tất cả xoay quanh lồng</h2><ul class="rules"><li><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><path d="M.5 .5h55v55h-55z" fill="#1A1622" stroke="#5B5070"/><path d="M15 3L12.67 3Q15.67 3 15.67 6L15.67 18.67Q15.67 21.67 18.67 21.67L31.33 21.67Q34.33 21.67 34.33 24.67L34.33 31.33Q34.33 34.33 31.33 34.33L6 34.33Q3 34.33 3 31.33L3 11" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 2"/><path d="M1.5 1.5H14.5V7.5L11.5 10.5H1.5Z" fill="#0B0E17" stroke="#fff" stroke-width=".8"/></svg><div><h3>Killer</h3><p class="sub">Hàng, cột, khối, và các lồng cộng đúng bằng số trên thẻ.</p></div></li><li><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><path d="M.5 .5h55v55h-55z" fill="#1A1622" stroke="#5B5070"/><path d="M0 0L56 56M56 0L0 56" stroke="#B3A7C4" stroke-width="1.25"/><path d="M15 3L12.67 3Q15.67 3 15.67 6L15.67 18.67Q15.67 21.67 18.67 21.67L31.33 21.67Q34.33 21.67 34.33 24.67L34.33 31.33Q34.33 34.33 31.33 34.33L6 34.33Q3 34.33 3 31.33L3 11" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 2"/><path d="M1.5 1.5H14.5V7.5L11.5 10.5H1.5Z" fill="#0B0E17" stroke="#fff" stroke-width=".8"/></svg><div><h3>Killer X</h3><p class="sub">Hai đường chéo cũng chứa đủ các số.</p></div></li><li><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><path d="M.5 .5h55v55h-55z" fill="#1A1622" stroke="#5B5070"/><path d="M37.33 0V18.67H18.67V37.33H37.33V56" fill="none" stroke="#D9CCE6" stroke-width="2.5"/><path d="M15 3L12.67 3Q15.67 3 15.67 6L15.67 18.67Q15.67 21.67 18.67 21.67L31.33 21.67Q34.33 21.67 34.33 24.67L34.33 31.33Q34.33 34.33 31.33 34.33L6 34.33Q3 34.33 3 31.33L3 11" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 2"/><path d="M1.5 1.5H14.5V7.5L11.5 10.5H1.5Z" fill="#0B0E17" stroke="#fff" stroke-width=".8"/></svg><div><h3>Jigsaw Killer</h3><p class="sub">Vùng hình tự do thay cho khối.</p></div></li><li><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><path d="M.5 .5h55v55h-55z" fill="#1A1622" stroke="#5B5070"/><path d="M0 0L56 56M56 0L0 56" stroke="#B3A7C4" stroke-width="1.25"/><path d="M37.33 0V18.67H18.67V37.33H37.33V56" fill="none" stroke="#D9CCE6" stroke-width="2.5"/><path d="M15 3L12.67 3Q15.67 3 15.67 6L15.67 18.67Q15.67 21.67 18.67 21.67L31.33 21.67Q34.33 21.67 34.33 24.67L34.33 31.33Q34.33 34.33 31.33 34.33L6 34.33Q3 34.33 3 31.33L3 11" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 2"/><path d="M1.5 1.5H14.5V7.5L11.5 10.5H1.5Z" fill="#0B0E17" stroke="#fff" stroke-width=".8"/></svg><div><h3>Jigsaw Killer X</h3><p class="sub">Vùng hình tự do và cả hai đường chéo.</p></div></li></ul></section>
+<section class="points"><div><h3>Gợi ý có giải thích</h3><p class="sub">17 kỹ thuật, mỗi kỹ thuật có tên riêng. Gợi ý chỉ chỗ cần nhìn, làm sáng lồng liên quan và nói vì sao bước đó đúng.</p></div><div><h3>Nhìn là thấy tổng</h3><p class="sub">Chọn một lồng để xem các bộ số còn có thể tạo ra tổng đó.</p></div><div><h3>Câu đã được kiểm</h3><p class="sub">Bộ giải kiểm từng câu trong app: một lời giải, tìm được bằng suy luận.</p></div><div><h3>Mỗi ngày một câu mới</h3><p class="sub">Câu hằng ngày giống nhau cho mọi người, theo ngày UTC. Luật đổi theo thứ trong tuần.</p></div><div><h3>Thách một người bạn</h3><p class="sub">Gửi link của câu bạn vừa giải. Bạn bè chơi đúng bàn đó rồi so giờ, số gợi ý và nhịp giải.</p></div><div><h3>Hợp với từng màn hình</h3><p class="sub">iPhone, iPad, Android, và app Mac gốc có thanh menu, chơi trọn bằng bàn phím. Chơi được khi không có mạng.</p></div></section>
+<section class="cost"><h2>Chi phí</h2><p class="sub">Trò chơi miễn phí. Trên iPhone, iPad và Android, quảng cáo có ở các màn menu, và có thể hiện khi bạn rời màn Thắng mà không bấm Tiếp. Video quảng cáo để nhận thêm gợi ý chỉ chạy khi bạn yêu cầu. Mua một lần để gỡ quảng cáo và giới hạn gợi ý. App Mac không có quảng cáo và không bán gì.</p></section>
+<footer><a href="privacy/#vi">Quyền riêng tư</a><a href="creators/#vi">Dành cho người làm nội dung</a><span>Hỗ trợ: <a href="mailto:nguyenquanghoa@gmail.com">nguyenquanghoa@gmail.com</a></span></footer>
+</div>
+
+</main>
+<script>(function () {
+  function show() {
+    var h = location.hash.slice(1), l = h === "vi" || h === "en" ? h : /^vi/i.test((navigator.languages || [])[0] || navigator.language || "") ? "vi" : "en";
+    document.documentElement.lang = l;
+    document.querySelectorAll("[data-l]").forEach(function (e) { e.hidden = e.dataset.l !== l; });
+  }
+  window.addEventListener("hashchange", function () { show(); scrollTo(0, 0); });
+  show();
+})();</script>
+</body>
+</html>

@@ -12,6 +12,17 @@
       {
         "appIDs": ["YMEQ25VY2Y.vn.annam.tidemoor"],
         "components": [{"/": "/nurikabe/c/*"}]
+      },
+      {
+        "appIDs": [
+          "YMEQ25VY2Y.vn.annam.sumcage"
+        ],
+        "components": [
+          {
+            "/": "/sumcage/c/*",
+            "comment": "Sumcage challenge links"
+          }
+        ]
       }
     ]
   }
