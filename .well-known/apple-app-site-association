@@ -8,6 +8,10 @@
       {
         "appIDs": ["YMEQ25VY2Y.vn.annam.fenloop"],
         "components": [{"/": "/fenloop/c/*"}]
+      },
+      {
+        "appIDs": ["YMEQ25VY2Y.vn.annam.tidemoor"],
+        "components": [{"/": "/nurikabe/c/*"}]
       }
     ]
   }
