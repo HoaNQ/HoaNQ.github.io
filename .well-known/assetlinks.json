@@ -1,10 +1,27 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "vn.annam.glyphbeat",
-      "sha256_cert_fingerprints": ["BF:D4:02:50:10:67:57:7A:6A:FD:2D:16:1C:88:54:A0:64:6A:2A:DD:CF:AA:DD:E9:75:35:02:91:58:BE:62:67", "FC:35:09:E7:3C:AF:62:39:7D:5A:B3:B3:B7:6E:1F:03:73:67:96:97:C9:06:4A:5A:DF:E7:16:85:6A:D8:C9:1F"]
+      "sha256_cert_fingerprints": [
+        "BF:D4:02:50:10:67:57:7A:6A:FD:2D:16:1C:88:54:A0:64:6A:2A:DD:CF:AA:DD:E9:75:35:02:91:58:BE:62:67",
+        "FC:35:09:E7:3C:AF:62:39:7D:5A:B3:B3:B7:6E:1F:03:73:67:96:97:C9:06:4A:5A:DF:E7:16:85:6A:D8:C9:1F"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "vn.annam.fenloop",
+      "sha256_cert_fingerprints": [
+        "79:55:C5:D3:C7:D0:BC:E1:B5:B6:07:A0:3C:9F:04:A5:A7:47:1C:57:78:8D:2D:BD:9B:CA:6A:B2:BC:08:28:4D"
+      ]
     }
   }
 ]
