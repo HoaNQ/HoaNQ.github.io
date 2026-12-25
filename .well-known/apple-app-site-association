@@ -23,6 +23,10 @@
             "comment": "Sumcage challenge links"
           }
         ]
+      },
+      {
+        "appIDs": ["YMEQ25VY2Y.vn.annam.tilewed"],
+        "components": [{"/": "/tilewed/c/*"}]
       }
     ]
   }
