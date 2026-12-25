@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>A moor for you · Tidemoor</title>
+<meta name="description" content="A friend sent you a Nurikabe puzzle in Tidemoor. Solve the same one and compare times.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tidemoor: a friend sent you a moor">
+<meta property="og:description" content="Solve the same Nurikabe puzzle and compare times. No spoilers.">
+<meta property="og:image" content="https://hoanq.github.io/nurikabe/c/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(#17132a,#4a2d4d 60%,#1b4a5a) fixed;color:#fff;font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:460px;margin:0 auto;padding:28px 16px 40px}
+section{background:#141826;border:1px solid #343a52;border-radius:20px;padding:24px 20px;text-align:center}
+.brand{margin:0 0 16px;text-align:center;font-weight:700}
+h1{font-size:1.9rem;line-height:1.2;margin:0 0 4px}
+p{margin:0 0 12px;color:#cbd0de}
+#time{color:#fff;font-weight:700;font-size:1.15rem;margin-top:16px}
+svg{display:block;width:100%;border-radius:14px;background:#2a7c92;margin:0 0 12px}
+.go,.go:visited{display:block;width:100%;min-height:52px;margin:10px 0 0;padding:13px 12px;border:0;border-radius:14px;background:#7b4a85;color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.go.quiet{background:#252b40;border:1px solid #58607e}
+a:focus-visible,button:focus-visible{outline:3px solid #ffd98a;outline-offset:2px}
+footer{margin-top:20px;text-align:center;font-size:.9rem}
+footer a{color:#e2c6e8;margin:0 8px;display:inline-block;padding:10px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<p class="brand">Tidemoor</p>
+<section>
+<h1 id="title">Tidemoor: Nurikabe Puzzle</h1>
+<p id="facts">Shade the sea, chart the isles.</p>
+<p id="time" hidden></p>
+<div id="strip" hidden></div>
+<p id="note" hidden></p>
+<p id="soon" hidden></p>
+<div id="buttons"></div>
+</section>
+<footer><a id="about" href="../">About Tidemoor</a><a id="privacy" href="../privacy/">Privacy Policy</a></footer>
+</main>
+<script>
+'use strict';
+// The one switch for the release: true once the app can be downloaded from the stores.
+const RELEASED = false;
+// App Store provider id for campaign links (App Store Connect › App Analytics); '' leaves the campaign out.
+const PROVIDER = '';
+const APP_ID = '6851496140', PACKAGE = 'vn.annam.tidemoor', HOME = 'https://hoanq.github.io/nurikabe/c/#';
+
+// Everything after # comes from strangers. read() checks each field by the rules of
+// lib/services/challenge_link.dart and lib/core/share_code.dart and returns only checked values;
+// they are shown with textContent, never as HTML. test/marketing/landing_test.dart runs it.
+/* read:begin */
+// words:begin (python3 store/site/build_words.py)
+const WORDS = {"en":[["Gull","Otter","Heron","Curlew","Lantern","Amber","Silver","Fox","Raven","Moss","Sedge","Kelp","Tern","Quiet","Plover","Heather","Willow","Salt","Mist","Pebble","Reed","Fern","Seal","Swan","Thistle","Moon","Star","Dawn","Dusk","Crab","Pearl","Wind"],["Sound","Bend","Strand","Ness","Holm","Fen","Bight","Mere","Haven","Sands","Tor","Ferry","Strait","Quay","Isle","Cove","Ridge","Hill","Creek","Marsh","Moor","Cliff","Rock","Skerry","Lagoon","Shoal","Pool","Bank","Gate","Meadow","Path","Knoll"]],"vi":[["Hải Âu","Rái Cá","Diệc Xám","Mỏ Nhát","Đèn Lồng","Hổ Phách","Bạc","Cáo","Quạ","Rêu","Cói","Rong","Nhạn","Lặng","Choi Choi","Thạch Nam","Liễu","Muối","Sương","Sỏi","Sậy","Dương Xỉ","Hải Cẩu","Thiên Nga","Cúc Gai","Trăng","Sao","Bình Minh","Hoàng Hôn","Cua","Ngọc Trai","Gió"],["Vịnh","Khúc Quanh","Doi","Mũi","Cồn","Đầm","Vũng","Hồ","Bến","Bãi Cát","Mỏm","Bến Đò","Eo","Cầu Tàu","Đảo","Vụng","Triền","Đồi","Lạch","Bãi Lầy","Đồng","Vách","Hòn","Rạn","Phá","Bãi Cạn","Ao","Bờ","Cửa","Đồng Cỏ","Lối","Gò"]]};
+// words:end
+const JOURNEY = [5,5,5,7,7,7,7,7,10,10,10,10,10,12,12,12];
+const SIZES = [5,7,10,12,15,20];
+
+function hash32(s) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 0x01000193) >>> 0;
+  return h;
+}
+
+function dailySize(ms) {
+  const half = 29.530588 * 86400 / 2, from = (ms - Date.UTC(2000, 0, 6, 18, 14)) / 1000 / half;
+  if (Math.floor(from) !== Math.floor(from + 86400 / half)) return 12;
+  return [12, 7, 7, 7, 10, 10, 10][new Date(ms).getUTCDay()];
+}
+
+/** The code, checked: {kind, code, size, …} or null. */
+function readCode(s) {
+  let m = /^TMD(\d{8})$/i.exec(s);
+  if (m) {
+    const y = +m[1].slice(0, 4), mo = +m[1].slice(4, 6), d = +m[1].slice(6), ms = Date.UTC(y, mo - 1, d), day = new Date(ms);
+    if (y < 2027 || day.getUTCFullYear() !== y || day.getUTCMonth() !== mo - 1 || day.getUTCDate() !== d) return null;
+    return {kind: 'daily', code: 'TMD' + m[1], size: dailySize(ms), number: (ms - Date.UTC(2026, 11, 31)) / 864e5};
+  }
+  m = /^TMJ(\d{1,2})\.(\d{1,2})$/i.exec(s);
+  if (m) {
+    const stage = +m[1], level = +m[2];
+    return stage >= 1 && stage <= 16 && level >= 1 && level <= 40 ? {kind: 'journey', code: `TMJ${stage}.${level}`, size: JOURNEY[stage - 1], stage, level} : null;
+  }
+  m = /^TM(\d{1,2})-([0-9a-z_]{1,1000})-([0-9a-z]{2})$/i.exec(s);
+  if (!m || !SIZES.includes(+m[1]) || /[A-Z]/.test(m[2])) return null;
+  const size = +m[1], cells = size * size;
+  let task = '', count = 0, run = 0, number = false;
+  const flush = () => {
+    if (run) number = false;
+    for (; run > 0; run -= 26) task += String.fromCharCode(96 + Math.min(run, 26));
+    run = 0;
+  };
+  for (const t of m[2].match(/\d+|[a-z]/g) || []) {
+    if (/[a-z]/.test(t)) {
+      run += t.charCodeAt(0) - 96;
+      count += t.charCodeAt(0) - 96;
+    } else {
+      const n = +t;
+      if (!(n >= 1 && n < cells)) return null;
+      flush();
+      task += (number ? '_' : '') + n;
+      number = true;
+      count++;
+    }
+  }
+  flush();
+  const check = (hash32(size + ':' + task) % 1296).toString(36).toUpperCase().padStart(2, '0');
+  return count === cells && check === m[3].toUpperCase() ? {kind: 'quick', code: `TM${size}-${task}-${check}`, size} : null;
+}
+
+/** Checked fields of a link; null when its code cannot be read. */
+function read(payload) {
+  payload = payload.slice(0, 4000).replace(/%(23|2C|3D)/gi, (_, x) => String.fromCharCode(parseInt(x, 16))).split(/\s/)[0];
+  const parts = payload.split(','), code = readCode(parts[0].replace(/[^0-9A-Za-z]+$/, ''));
+  if (!code) return null;
+  const f = Object.create(null);
+  for (const p of parts.slice(1)) {
+    const m = /^([a-z])=([0-9a-z]+)[^0-9A-Za-z]*$/.exec(p);
+    if (m && !(m[1] in f)) f[m[1]] = m[2];
+  }
+  const number = (k, from, to) => /^\d{1,6}$/.test(f[k] || '') && +f[k] >= from && +f[k] <= to ? +f[k] : null;
+  const n = /^[0-9a-z]{2}$/.test(f.n || '') ? parseInt(f.n, 36) : 9999;
+  const strip = /^(?:[1-9a-z][1-3]){1,16}$/.test(f.w || '') ? f.w.match(/../g).map((x) => ({size: parseInt(x[0], 36), gap: +x[1]})) : [];
+  return {...code, seconds: number('t', 0, 359999), hints: number('h', 0, 999), hardest: number('k', 1, 12), grade: number('g', 0, 4),
+    name: n < 1024 ? n : null, strip, via: ['txt', 'img', 'qr'].includes(f.s) ? f.s : null};
+}
+
+/** The checked link, written again from its parts. */
+function payloadOf(l) {
+  const out = [l.code];
+  if (l.seconds !== null) out.push('t=' + l.seconds);
+  if (l.hints !== null) out.push('h=' + l.hints);
+  if (l.hardest !== null) out.push('k=' + l.hardest);
+  if (l.grade !== null) out.push('g=' + l.grade);
+  if (l.name !== null) out.push('n=' + l.name.toString(36).padStart(2, '0'));
+  if (l.strip.length) out.push('w=' + l.strip.map((i) => i.size.toString(36) + i.gap).join(''));
+  if (l.via) out.push('s=' + l.via);
+  return out.join(',');
+}
+
+function moorName(n, lang) {
+  const w = WORDS[lang], a = w[0][n >> 5], b = w[1][n & 31];
+  return lang === 'vi' ? `${b} ${a}` : `${a} ${b}`;
+}
+
+function clock(s) {
+  const two = (x) => String(x).padStart(2, '0'), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60;
+  return h ? `${h}:${two(m)}:${two(s % 60)}` : `${m}:${two(s % 60)}`;
+}
+/* read:end */
+
+const lang = /^vi\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '') ? 'vi' : 'en';
+const T = {
+  en: {
+    page: 'A moor for you · Tidemoor', daily: (n) => `Daily #${n}`, journey: (s, l) => `Journey, stage ${s}, level ${l}`, quick: 'Quick Play',
+    grades: ['ungraded', 'Easy', 'Medium', 'Hard', 'Expert'], friend: (t, h) => `Your friend: ${t}` + (h === null ? '' : h === 1 ? ', 1 hint' : `, ${h} hints`),
+    strip: (n) => `The islands in the order your friend closed them: ${n}`, safe: 'No spoilers here: the numbers are island sizes, not places.',
+    soon: 'Tidemoor is not in the stores yet. It is coming to iPhone, iPad, Mac and Android. Keep this link and open it then.',
+    bad: 'This link is not complete', badText: 'The puzzle code is missing or was cut. Ask your friend to send the link again.',
+    big: 'This size needs an iPad, a Mac or a large tablet.',
+    ios: 'Get it on the App Store', mac: 'Get it on the Mac App Store', play: 'Get it on Google Play', open: 'Open in Tidemoor', copy: 'Copy link', copied: 'Link copied',
+    about: 'About Tidemoor', privacy: 'Privacy Policy',
+  },
+  vi: {
+    page: 'Một đồng triều cho bạn · Tidemoor', daily: (n) => `Hằng ngày #${n}`, journey: (s, l) => `Hành trình, chặng ${s}, màn ${l}`, quick: 'Chơi nhanh',
+    grades: ['chưa xếp mức', 'Dễ', 'Vừa', 'Khó', 'Chuyên gia'], friend: (t, h) => `Bạn của bạn: ${t}` + (h === null ? '' : `, ${h} gợi ý`),
+    strip: (n) => `Các đảo theo thứ tự bạn của bạn khép bờ: ${n}`, safe: 'Trang này không lộ lời giải: các số là cỡ đảo, không phải vị trí.',
+    soon: 'Tidemoor chưa có trên cửa hàng. App sắp ra trên iPhone, iPad, Mac và Android. Hãy giữ link này để mở sau.',
+    bad: 'Link này không đủ', badText: 'Mã câu đố bị thiếu hoặc bị cắt. Hãy nhờ bạn của bạn gửi lại link.',
+    big: 'Cỡ này cần iPad, máy Mac hoặc máy tính bảng lớn.',
+    ios: 'Tải trên App Store', mac: 'Tải trên Mac App Store', play: 'Tải trên Google Play', open: 'Mở trong Tidemoor', copy: 'Chép link', copied: 'Đã chép link',
+    about: 'Về Tidemoor', privacy: 'Chính sách quyền riêng tư',
+  },
+}[lang];
+
+const $ = (id) => document.getElementById(id);
+const show = (id, text) => { $(id).textContent = text; $(id).hidden = !text; };
+
+/** Heather mounds on the water, eight to a row, in the order they were closed. */
+function drawStrip(isles) {
+  const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), rows = [];
+  const add = (tag, attrs) => {
+    const e = document.createElementNS(ns, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    svg.append(e);
+    return e;
+  };
+  const wide = (n) => 30 + 7 * Math.pow(Math.min(n, 12), 0.8), wave = 13;
+  for (let i = 0; i < isles.length; i += 8) rows.push(isles.slice(i, i + 8));
+  const length = (r) => r.reduce((a, i) => a + wide(i.size) + wave * i.gap, wave);
+  const w = Math.max(320, ...rows.map(length)) + 24, high = 52;
+  rows.forEach((row, y) => {
+    let x = (w - length(row)) / 2;
+    const cy = high * y + high / 2 + 4;
+    const ripple = () => {
+      add('path', {d: `M${x + 1} ${cy}q3 -5 5.5 0t5.5 0`, fill: 'none', stroke: '#e8fbff', 'stroke-width': 2, 'stroke-linecap': 'round'});
+      x += wave;
+    };
+    for (const {size, gap} of row) {
+      for (let g = 0; g < gap; g++) ripple();
+      const b = wide(size);
+      add('path', {d: `M${x + 2} ${cy + 2}C${x + 2} ${cy - 19} ${x + b * .35} ${cy - 19} ${x + b / 2} ${cy - 17}S${x + b - 2} ${cy - 17} ${x + b - 2} ${cy}S${x + b * .7} ${cy + 18} ${x + b / 2} ${cy + 18}S${x + 2} ${cy + 18} ${x + 2} ${cy + 2}Z`,
+        fill: '#dec7e2', stroke: '#fff4ff', 'stroke-width': 2});
+      add('text', {x: x + b / 2, y: cy + 7, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 700, fill: '#1d1624'}).textContent = size === 35 ? '35+' : size;
+      x += b;
+    }
+    ripple();
+  });
+  svg.setAttribute('viewBox', `0 0 ${w} ${high * rows.length + 8}`);
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', T.strip(isles.map((i) => i.size).join(', ')));
+  $('strip').replaceChildren(svg);
+  $('strip').hidden = false;
+}
+
+function button(text, action, quiet) {
+  const e = document.createElement(typeof action === 'string' ? 'a' : 'button');
+  e.className = quiet ? 'go quiet' : 'go';
+  e.textContent = text;
+  if (typeof action === 'string') e.href = action; else e.onclick = action;
+  $('buttons').append(e);
+  return e;
+}
+
+function start() {
+  const link = read(location.hash.slice(1));
+  document.documentElement.lang = lang;
+  document.title = T.page;
+  show('about', T.about);
+  show('privacy', T.privacy);
+  for (const id of ['time', 'note', 'soon', 'strip']) $(id).hidden = true;
+  $('buttons').replaceChildren();
+  const kind = link && (link.kind === 'daily' ? T.daily(link.number) : link.kind === 'journey' ? T.journey(link.stage, link.level) : T.quick);
+  if (link) {
+    const facts = [`${link.size}×${link.size}`, ...(link.grade === null ? [] : [T.grades[link.grade]])];
+    show('title', link.name === null ? kind : moorName(link.name, lang));
+    show('facts', (link.name === null ? facts : [kind, ...facts]).join(' · '));
+    if (link.seconds !== null) show('time', T.friend(clock(link.seconds), link.hints));
+    if (link.strip.length) drawStrip(link.strip);
+    show('note', [link.strip.length ? T.safe : '', link.size > 12 ? T.big : ''].filter(Boolean).join(' '));
+  } else {
+    show('title', T.bad);
+    show('facts', T.badText);
+  }
+
+  const agent = navigator.userAgent, touch = navigator.maxTouchPoints > 1;
+  const ios = /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && touch), mac = !ios && /Macintosh/.test(agent), android = /Android/.test(agent);
+  const campaign = link ? link.kind : 'quick', medium = (link && link.via) || 'txt';
+  const apple = (mt) => `https://apps.apple.com/app/id${APP_ID}?${PROVIDER ? `pt=${encodeURIComponent(PROVIDER)}&ct=${campaign}_${medium}&` : ''}mt=${mt}`;
+  const play = `https://play.google.com/store/apps/details?id=${PACKAGE}&referrer=` + encodeURIComponent(`utm_source=share&utm_medium=${medium}&utm_campaign=${campaign}`);
+  if (RELEASED) {
+    if (link) button(T.open, 'tidemoor://c/' + payloadOf(link));
+    if (!mac && !android) button(T.ios, apple(8), link);
+    if (mac || (!ios && !android)) button(T.mac, apple(12), link);
+    if (!ios && !mac) button(T.play, play, link);
+  } else {
+    show('soon', T.soon);
+  }
+  if (link) {
+    const copy = button(T.copy, () => navigator.clipboard.writeText(HOME + payloadOf(link)).then(() => { copy.textContent = T.copied; }), true);
+  }
+}
+addEventListener('hashchange', start);
+start();
+</script>
+</body>
+</html>
