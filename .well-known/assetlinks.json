@@ -52,5 +52,20 @@
         "F0:74:CC:23:24:4D:C9:CA:A7:8D:E2:F2:3D:25:4E:40:FC:20:F8:AD:75:05:C0:6A:91:D8:A7:BF:9D:95:A8:28"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "vn.annam.tidemoor",
+      "sha256_cert_fingerprints": [
+        "FB:1F:E9:BC:0F:B0:C0:5A:81:E9:B7:F3:2E:B7:FF:3B:34:BC:94:14:43:5D:D8:70:A0:75:CF:48:05:4D:F0:D0",
+        "CD:90:29:3D:C1:23:1F:36:59:46:81:B2:AA:88:CD:9A:62:7B:3B:27:4F:D3:5C:99:8A:6A:61:1C:9B:6A:40:E4",
+        "8E:77:44:B4:59:3A:FE:9C:E2:65:51:EF:15:3F:1C:6B:C1:74:5A:69:F8:7B:1E:D2:3E:85:89:15:04:DA:67:C1",
+        "06:CD:50:FE:D7:45:D6:81:2D:1B:C9:02:84:42:E4:83:26:FF:D1:73:B0:40:28:F9:C0:9C:6D:E9:07:10:92:3F"
+      ]
+    }
   }
 ]
