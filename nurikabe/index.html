@@ -8,21 +8,52 @@
   <style>
     body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; background: #0B0E17; color: #F5F7FC; line-height: 1.6; }
     main { max-width: 720px; margin: 0 auto; padding: 48px 20px; }
-    h1 { color: #E2C6E8; font-size: 2rem; margin-bottom: 0.4rem; }
-    h2 { color: #A870B0; margin-top: 2rem; }
-    a { color: #A870B0; }
+    h1 { color: #E2C6E8; font-size: 2rem; line-height: 1.25; margin-bottom: 0.4rem; }
+    h2 { color: #C79BCF; margin-top: 1.6rem; font-size: 1.15rem; }
+    a { color: #C79BCF; }
     hr { border: 0; border-top: 1px solid rgba(255,255,255,0.12); margin: 36px 0; }
+    .stores a { display: inline-block; margin: 0 10px 10px 0; padding: 12px 18px; border-radius: 12px; background: #7B4A85; color: #fff; font-weight: 700; text-decoration: none; }
+    [hidden] { display: none !important; }
   </style>
 </head>
 <body>
 <main>
-  <h1>Tidemoor: Nurikabe Puzzle</h1>
-  <p>Every puzzle has one solution you can reach by logic, and no ads while you play. Coming to iPhone, iPad, Mac and Android.</p>
-  <p>Support: <a href="mailto:nguyenquanghoa@gmail.com">nguyenquanghoa@gmail.com</a> · <a href="./privacy/">Privacy Policy</a></p>
+  <section>
+    <h1>Tidemoor: Nurikabe Puzzle</h1>
+    <p>Every puzzle has one solution you can reach by logic, and no ads while you play.</p>
+    <p data-when="soon">Coming to iPhone, iPad, Mac and Android.</p>
+    <p class="stores" data-when="released" hidden>
+      <a href="https://apps.apple.com/app/id6851496140">App Store (iPhone, iPad, Mac)</a>
+      <a href="https://play.google.com/store/apps/details?id=vn.annam.tidemoor">Google Play</a>
+    </p>
+    <h2>Rules</h2>
+    <p>Every number is an island of that many cells. Islands may touch at a corner, never along a side. The rest is one joined sea, and no 2×2 block is all sea.</p>
+    <h2>Questions</h2>
+    <p>Your purchase is missing after a new phone or a reinstall: open Settings › Ads › Restore purchase, signed in to the same store account.</p>
+    <p>A code does not open: copy the whole message or link, then use Enter a code on the Home screen. Boards of 15×15 and 20×20 need an iPad, a Mac or a large tablet.</p>
+    <p>Support: <a href="mailto:nguyenquanghoa@gmail.com">nguyenquanghoa@gmail.com</a> · <a href="./privacy/">Privacy Policy</a></p>
+  </section>
   <hr />
-  <h1>Tidemoor: Nối Biển Chia Đảo</h1>
-  <p>Mỗi câu một lời giải, giải được bằng logic, không quảng cáo khi chơi. Sắp có trên iPhone, iPad, Mac và Android.</p>
-  <p>Hỗ trợ: <a href="mailto:nguyenquanghoa@gmail.com">nguyenquanghoa@gmail.com</a> · <a href="./privacy/">Chính sách quyền riêng tư</a></p>
+  <section lang="vi">
+    <h1>Tidemoor: Nối Biển Chia Đảo</h1>
+    <p>Mỗi câu một lời giải, giải được bằng logic, không quảng cáo khi chơi.</p>
+    <p data-when="soon">Sắp có trên iPhone, iPad, Mac và Android.</p>
+    <p class="stores" data-when="released" hidden>
+      <a href="https://apps.apple.com/app/id6851496140">App Store (iPhone, iPad, Mac)</a>
+      <a href="https://play.google.com/store/apps/details?id=vn.annam.tidemoor">Google Play</a>
+    </p>
+    <h2>Luật chơi</h2>
+    <p>Mỗi số là một đảo có đúng chừng ấy ô. Hai đảo có thể chạm góc, không bao giờ chung cạnh. Phần còn lại là một biển liền, và không khối 2×2 nào toàn biển.</p>
+    <h2>Câu hỏi thường gặp</h2>
+    <p>Mất gói đã mua sau khi đổi máy hoặc cài lại: mở Cài đặt › Quảng cáo › Khôi phục giao dịch, dùng đúng tài khoản cửa hàng đã mua.</p>
+    <p>Mã không mở được: hãy chép cả tin nhắn hoặc cả link, rồi vào Nhập mã ở Trang chủ. Bàn 15×15 và 20×20 cần iPad, máy Mac hoặc máy tính bảng lớn.</p>
+    <p>Hỗ trợ: <a href="mailto:nguyenquanghoa@gmail.com">nguyenquanghoa@gmail.com</a> · <a href="./privacy/">Chính sách quyền riêng tư</a></p>
+  </section>
 </main>
+<script>
+// The one switch for the release: true once the app can be downloaded from the stores.
+const RELEASED = false;
+for (const e of document.querySelectorAll('[data-when]')) e.hidden = (e.dataset.when === 'released') !== RELEASED;
+</script>
 </body>
 </html>
