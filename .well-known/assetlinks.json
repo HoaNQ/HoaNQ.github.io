@@ -38,5 +38,19 @@
         "BD:E6:FA:78:04:63:83:17:D7:FD:4D:54:FD:98:C3:E1:A8:19:56:70:F2:C9:65:E6:05:EB:1D:92:8B:89:17:A0"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "vn.annam.tilewed",
+      "sha256_cert_fingerprints": [
+        "08:60:45:88:37:95:A5:77:55:1B:46:1A:3A:08:D7:F4:90:A0:31:64:33:2E:D7:85:FF:54:1B:0D:CE:06:B0:15",
+        "87:95:7A:9A:92:82:3B:B4:05:36:93:EB:07:11:0C:DD:B6:3C:5A:CE:6C:9C:A1:AF:DE:75:F8:28:4C:C6:E0:70",
+        "F0:74:CC:23:24:4D:C9:CA:A7:8D:E2:F2:3D:25:4E:40:FC:20:F8:AD:75:05:C0:6A:91:D8:A7:BF:9D:95:A8:28"
+      ]
+    }
   }
 ]
