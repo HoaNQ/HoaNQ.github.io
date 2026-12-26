@@ -67,5 +67,20 @@
         "06:CD:50:FE:D7:45:D6:81:2D:1B:C9:02:84:42:E4:83:26:FF:D1:73:B0:40:28:F9:C0:9C:6D:E9:07:10:92:3F"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "vn.annam.twisko",
+      "sha256_cert_fingerprints": [
+        "EB:C4:E3:01:90:2D:EA:2A:E0:AF:D7:2F:CA:21:64:64:C5:E9:7F:35:31:5D:A9:9F:D9:34:4B:7D:E6:D8:65:28",
+        "43:FA:01:21:77:CC:DE:CE:46:02:EB:02:5B:7A:2D:A7:8C:5D:95:6E:E8:AA:45:3B:7B:95:94:6B:4A:E6:BD:6F",
+        "70:35:DE:4C:13:7F:31:89:C0:F9:79:CE:DA:71:DF:9B:58:A5:08:6D:9B:12:6C:2C:29:6E:05:9B:0E:2B:CC:66",
+        "7C:5E:1A:FF:47:DB:22:66:60:EE:98:54:EF:34:02:72:AD:44:45:E2:C4:84:F1:AF:3D:08:DC:0A:90:35:1C:AA"
+      ]
+    }
   }
 ]
