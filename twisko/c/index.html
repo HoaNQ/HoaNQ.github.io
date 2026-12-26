@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>A Twisko challenge · Thử thách Twisko</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#120B1A">
+  <!-- One picture for every link: the part after # never reaches the server. -->
+  <meta property="og:title" content="A friend sent you a Twisko puzzle · Bạn của bạn gửi một câu đố Twisko">
+  <meta property="og:description" content="Can you solve it without a trap? · Bạn giải được mà không dính bẫy không?">
+  <meta property="og:image" content="https://hoanq.github.io/twisko/c/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" type="image/png" href="../assets/twisko-mark.png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    main{max-width:520px}
+    [hidden]{display:none!important}
+    h1{font-size:28px}
+    .name{font-size:22px;font-weight:800;line-height:1.3}
+    .strip{display:flex;gap:8px;margin:8px 0}
+    .code{margin-top:16px}
+    .code code{user-select:all;-webkit-user-select:all;font-size:18px}
+    button.lang{border:0;background:none;padding:0;font-family:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+    .btns{display:grid;gap:14px;margin-top:22px}
+    #note{min-height:28px;margin-top:14px;font-weight:600}
+  </style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <a class="brand" id="home" href="../"><img src="../assets/twisko-mark.png" width="48" height="48" alt="">Twisko</a>
+    <button class="lang" id="lang" type="button" hidden></button>
+  </header>
+  <noscript>
+    <p>This page needs JavaScript to read the code in the link. Without it: copy the whole link, open Twisko and paste it into Enter code.</p>
+    <p lang="vi">Trang này cần JavaScript để đọc mã trong link. Nếu không có: chép cả link, mở Twisko rồi dán vào Nhập mã.</p>
+  </noscript>
+  <div id="page" hidden>
+    <h1 id="title"></h1>
+    <div id="puzzle" class="card" style="margin-top:20px">
+      <p id="name" class="name"></p>
+      <p id="where" class="dim" style="margin-top:2px"></p>
+      <div id="friend" style="margin-top:16px">
+        <p id="run" style="font-weight:700"></p>
+        <div id="strip" class="strip" role="img"></div>
+        <p id="traps" class="dim" style="margin-top:0"></p>
+      </div>
+      <p id="tip" style="font-weight:700;margin-top:16px"></p>
+    </div>
+    <p id="code" class="code"><span id="codeLabel"></span> <code id="codeText"></code></p>
+    <div class="btns" id="btns"></div>
+    <p id="note" role="status"></p>
+    <p id="soon" class="dim"></p>
+  </div>
+</main>
+<script>
+"use strict";
+/* parse:start  Same rules as TwCode.find, lib/core/codes.dart (checked by tool/dev/site/check_site.py). */
+function findCode(text) {
+  // No lookbehind: older Safari does not know it.
+  var re = /(^|[^a-z0-9])tw(?:j([1-6]\.(?:1\d|20|[1-9]))|d(\d{8})|(r(?:0[1-9]|[1-5]\d|60)))(?:~t(\d{1,3})h([0-3])(?:m([0-2]))?(?:f([0-9x-]{4}|[0-9x-]))?(en|vi)?)?(?![a-z0-9~])/ig, m;
+  while ((m = re.exec(text))) {
+    var kind = m[2] ? "J" : m[3] ? "D" : "R", strip = m[8] ? m[8].toLowerCase() : null, date = null;
+    if (strip && strip.length !== (kind === "R" ? 1 : 4)) continue;
+    if (kind === "D") {
+      var y = +m[3].slice(0, 4), mo = +m[3].slice(4, 6), d = +m[3].slice(6);
+      date = new Date(y, mo - 1, d);
+      if (date.getFullYear() !== y || date.getMonth() !== mo - 1 || date.getDate() !== d) continue;
+    }
+    var code = m[0].slice(m[1].length), cut = code.indexOf("~");
+    code = cut < 0 ? code.toUpperCase() : code.slice(0, cut).toUpperCase() + code.slice(cut).toLowerCase();
+    return {kind: kind, puzzle: (m[2] || m[3] || m[4]).toUpperCase(), code: code, date: date,
+      traps: m[5] ? +m[5] : null, tip: !!m[7], strip: strip};
+  }
+  return null;
+}
+/* parse:end */
+(function () {
+  var APP_STORE_ID = "";      // App Store Connect > App Information > Apple ID
+  var PROVIDER_ID = "";       // App Store Connect > App Analytics > Campaigns (pt)
+  var GOOGLE_PLAY_LIVE = false;
+  var MAC_APP_STORE_LIVE = false;
+
+  var CHAPTERS = [["Cat & Company", "Mèo và đồng bọn"], ["Main Street", "Phố chính"], ["Mirror Fair", "Hội chợ gương"], ["Lazy Sunday", "Chủ nhật lười"], ["Rocky Boat", "Con thuyền lắc"], ["Broken Screen", "Màn hình hỏng"]];
+  // Until then the page shows the number of the scene. tool/dev/site/check_site.py compares this list with those files.
+  /* scenes:start */
+  var SCENES = [
+    ["Cat Nap", "Mèo ngủ trưa"], ["Eight-Arm Keeper", "Thủ môn tám tay"], ["Ghost Hat Shop", "Tiệm mũ của ma"], ["Snail Bus", "Xe buýt ốc sên"], ["Victory Party", "Tiệc mừng thắng"],
+    ["Bakery Queue", "Xếp hàng mua bánh"], ["The Bear's Haircut", "Gấu đi cắt tóc"], ["Slow Post", "Bưu điện ốc sên"], ["Traffic Flamingo", "Hồng hạc chỉ đường"], ["Street Parade", "Diễu hành phố chính"],
+    ["Two-Faced Clock", "Đồng hồ hai mặt"], ["Shadow Theatre", "Rạp hát bóng"], ["Upside Café", "Quán lộn ngược"], ["Puddle World", "Thế giới vũng nước"], ["Hall of Mirrors", "Nhà gương"],
+    ["Sloth Gym", "Phòng gym của lười"], ["Tea for One", "Trà một người"], ["Garden Nap", "Ngủ trưa ngoài vườn"], ["Paint Drying", "Chờ sơn khô"], ["The Longest Picnic", "Buổi picnic dài nhất"],
+    ["Sleepy Captain", "Thuyền trưởng mê ngủ"], ["Fish School", "Trường học của cá"], ["Soup at Sea", "Nồi súp trên biển"], ["Coconut Island", "Đảo dừa"], ["Storm Drill", "Diễn tập chống bão"],
+    ["Lost Button", "Cái nút bị mất"], ["Level Zero", "Màn số 0"], ["Loading Snail", "Ốc sên đang tải"], ["Wrong Number", "Nhầm số"], ["Repair Day", "Ngày sửa chữa"]
+  ];
+  /* scenes:end */
+  /* text:start */
+  var TEXT = {
+    en: {title: "A friend sent you a Twisko puzzle", bad: "That code isn’t valid", badSub: "A code looks like TWJ1.6. Copy the whole message or link again.",
+      scene: "Scene {n}", where: "{chapter} · question {q} of 4", daily: "Daily puzzle", remix: "Remix {n}/60", run: "Your friend’s run",
+      traps: "Traps sprung: {n}", tip: "Your friend left you a tip. Is it true?", code: "Code:", copy: "Copy code",
+      copied: "Code copied. Open Twisko and choose Enter code.", manual: "Could not copy. Select the code above and copy it.",
+      soon: "Twisko is not released yet. The store links will be here on release day.", other: "Tiếng Việt",
+      clean: "Question {n} no traps", trap: "Question {n} fell for a trap", seen: "Question {n} solution opened", todo: "Question {n} not solved yet"},
+    vi: {title: "Bạn của bạn gửi một câu đố Twisko", bad: "Mã không hợp lệ", badSub: "Mã đúng giống như TWJ1.6. Bạn chép lại nguyên tin nhắn hoặc link nhé.",
+      scene: "Cảnh {n}", where: "{chapter} · câu {q}/4", daily: "Câu đố Hằng ngày", remix: "Remix {n}/60", run: "Lượt của bạn ấy",
+      traps: "Bẫy đã sập: {n}", tip: "Bạn của bạn mách bạn một điều. Thật không?", code: "Mã:", copy: "Chép mã",
+      copied: "Đã chép mã. Mở Twisko rồi chọn Nhập mã.", manual: "Chưa chép được. Bạn chọn mã ở trên rồi chép nhé.",
+      soon: "Twisko chưa phát hành. Link tải sẽ có ở đây vào ngày ra mắt.", other: "English",
+      clean: "Câu {n} không dính bẫy", trap: "Câu {n} dính bẫy", seen: "Câu {n} có xem lời giải", todo: "Câu {n} chưa giải"}
+  };
+  /* text:end */
+  var lang = /^vi\b/i.test(navigator.language || "") ? "vi" : "en";
+  function $(id) { return document.getElementById(id); }
+  function fill(s, o) { return s.replace(/\{(\w+)\}/g, function (_, k) { return o[k]; }); }
+  function put(id, s) { $(id).textContent = s || ""; $(id).hidden = !s; }
+  function decoded(s) { try { return decodeURIComponent(s); } catch (e) { return s; } }
+
+  // The flip strip of the game; each state has its own shape.
+  function cell(c) {
+    var n = c === "0" || c === "x" || c === "-" ? "" : c;
+    return '<svg width="40" height="40" viewBox="0 0 24 24"><rect x="1.2" y="1.2" width="21.6" height="21.6" rx="5" fill="#1B0F27" stroke="#8E7CA5" stroke-width="1.4"/>' +
+      (c === "0" ? '<path d="M3 3H19L3 19Z" fill="#FF33E0"/>' : c === "x" ? '<path d="M12 4l8 8-8 8-8-8z" fill="none" stroke="#C9A3FF" stroke-width="2.6"/>' :
+        c === "-" ? '<circle cx="12" cy="12" r="2.6" fill="#B3A3C5"/>' :
+        '<path d="M21 5V21H5Z" fill="#FFE27A"/><text x="8" y="12.5" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFBEF">' + n + "</text>") + "</svg>";
+  }
+  function button(label, href, main) {
+    var b = document.createElement(href ? "a" : "button");
+    b.className = main ? "btn main" : "btn";
+    b.textContent = label;
+    if (href) b.href = href; else b.type = "button";
+    $("btns").appendChild(b);
+    return b;
+  }
+  function render() {
+    var t = TEXT[lang], v = lang === "vi" ? 1 : 0, hash = decoded(location.hash.slice(1)), c = findCode(hash);
+    document.documentElement.lang = lang;
+    $("page").hidden = $("lang").hidden = false;
+    $("lang").textContent = t.other;
+    $("lang").lang = lang === "vi" ? "en" : "vi";
+    $("home").href = lang === "vi" ? "../#vi" : "../";
+    $("btns").textContent = $("note").textContent = "";
+    put("title", c ? t.title : t.bad);
+    $("puzzle").hidden = $("code").hidden = !c;
+    if (c) {
+      var where = "", name;
+      if (c.kind === "J") {
+        var p = c.puzzle.split("."), i = (p[0] - 1) * 5 + Math.floor((p[1] - 1) / 4);
+        name = SCENES[i][v] || fill(t.scene, {n: i % 5 + 1});
+        where = fill(t.where, {chapter: CHAPTERS[p[0] - 1][v], q: (p[1] - 1) % 4 + 1});
+      } else if (c.kind === "D") {
+        name = t.daily;
+        where = c.date.toLocaleDateString(lang === "vi" ? "vi-VN" : "en-GB", {day: "numeric", month: "long", year: "numeric"});
+      } else name = fill(t.remix, {n: +c.puzzle.slice(1)});
+      put("name", name);
+      put("where", where);
+      $("friend").hidden = c.traps === null;
+      put("run", t.run);
+      $("strip").hidden = !c.strip;
+      if (c.strip) {
+        $("strip").innerHTML = c.strip.split("").map(cell).join("");
+        $("strip").setAttribute("aria-label", c.strip.split("").map(function (x, n) {
+          return fill(x === "0" ? t.clean : x === "x" ? t.seen : x === "-" ? t.todo : t.trap, {n: n + 1});
+        }).join(", "));
+      }
+      put("traps", fill(t.traps, {n: c.traps}));
+      put("tip", c.tip && t.tip);
+      put("codeLabel", t.code);
+      put("codeText", c.code);
+    }
+    // Store links carry how the link was shared and the kind of puzzle; the Google Play link also the code, so that the app opens this puzzle
+    // after the installation (TREND_SPEC 6, 7).
+    var via = (/,s=(img|clip|txt|qr)\b/.exec(hash) || [])[1] || "txt", token = c ? via + "-" + c.kind : "", ua = navigator.userAgent;
+    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), android = /Android/.test(ua);
+    function apple(mt) {
+      return "https://apps.apple.com/app/id" + APP_STORE_ID + "?mt=" + mt + (token && PROVIDER_ID ? "&pt=" + PROVIDER_ID + "&ct=" + token : "");
+    }
+    var stores = [];
+    if (APP_STORE_ID && !android) stores.push(["App Store", apple(8)]);
+    if (GOOGLE_PLAY_LIVE && !ios) stores.push(["Google Play", "https://play.google.com/store/apps/details?id=vn.annam.twisko" + (token ? "&referrer=" + encodeURIComponent("utm_source=" + token + "&twc=" + encodeURIComponent(c.code)) : "")]);
+    if (APP_STORE_ID && MAC_APP_STORE_LIVE && !ios && !android) stores.push(["Mac App Store", apple(12)]);
+    stores.forEach(function (s, n) { button(s[0], s[1], n === 0); });
+    put("soon", !c ? t.badSub : stores.length ? "" : t.soon);
+    if (c) button(t.copy, null, !stores.length).onclick = function () {
+      function say(s) { return function () { $("note").textContent = s; }; }
+      if (navigator.clipboard) navigator.clipboard.writeText(c.code).then(say(t.copied), say(t.manual)); else say(t.manual)();
+    };
+  }
+  $("lang").onclick = function () { lang = lang === "vi" ? "en" : "vi"; render(); };
+  window.addEventListener("hashchange", render);
+  render();
+})();
+</script>
+</body>
+</html>

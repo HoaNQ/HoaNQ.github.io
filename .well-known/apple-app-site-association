@@ -27,6 +27,10 @@
       {
         "appIDs": ["YMEQ25VY2Y.vn.annam.tilewed"],
         "components": [{"/": "/tilewed/c/*"}]
+      },
+      {
+        "appIDs": ["YMEQ25VY2Y.vn.annam.twisko"],
+        "components": [{"/": "/twisko/c/*"}]
       }
     ]
   }
