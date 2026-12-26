@@ -60,7 +60,7 @@
 /* parse:start  Same rules as TwCode.find, lib/core/codes.dart (checked by tool/dev/site/check_site.py). */
 function findCode(text) {
   // No lookbehind: older Safari does not know it.
-  var re = /(^|[^a-z0-9])tw(?:j([1-6]\.(?:1\d|20|[1-9]))|d(\d{8})|(r(?:0[1-9]|[1-5]\d|60)))(?:~t(\d{1,3})h([0-3])(?:m([0-2]))?(?:f([0-9x-]{4}|[0-9x-]))?(en|vi)?)?(?![a-z0-9~])/ig, m;
+  var re = /(^|[^a-z0-9])tw(?:j((?:[1-9]|1[0-2])\.(?:1\d|20|[1-9]))|d(\d{8})|(r(?:0[1-9]|[1-5]\d|60)))(?:~t(\d{1,3})h([0-3])(?:m([0-2]))?(?:f([0-9x-]{4}|[0-9x-]))?(en|vi)?)?(?![a-z0-9~])/ig, m;
   while ((m = re.exec(text))) {
     var kind = m[2] ? "J" : m[3] ? "D" : "R", strip = m[8] ? m[8].toLowerCase() : null, date = null;
     if (strip && strip.length !== (kind === "R" ? 1 : 4)) continue;
@@ -83,8 +83,9 @@ function findCode(text) {
   var GOOGLE_PLAY_LIVE = false;
   var MAC_APP_STORE_LIVE = false;
 
-  var CHAPTERS = [["Cat & Company", "Mèo và đồng bọn"], ["Main Street", "Phố chính"], ["Mirror Fair", "Hội chợ gương"], ["Lazy Sunday", "Chủ nhật lười"], ["Rocky Boat", "Con thuyền lắc"], ["Broken Screen", "Màn hình hỏng"]];
-  // Until then the page shows the number of the scene. tool/dev/site/check_site.py compares this list with those files.
+  var CHAPTERS = [["Cat & Company", "Mèo và đồng bọn"], ["Main Street", "Phố chính"], ["Mirror Fair", "Hội chợ gương"], ["Lazy Sunday", "Chủ nhật lười"], ["Rocky Boat", "Con thuyền lắc"], ["Broken Screen", "Màn hình hỏng"],
+    ["Night Museum", "Bảo tàng ban đêm"], ["Snow Day", "Ngày tuyết rơi"], ["Moon Base", "Trạm mặt trăng"], ["Sleepless Hotel", "Khách sạn mất ngủ"], ["Tiny Farm", "Nông trại tí hon"], ["Wizard School", "Trường phép thuật"]];
+  // Written by tool/dev/site/check_site.py --names, which also compares this list with the scene files.
   /* scenes:start */
   var SCENES = [
     ["Cat Nap", "Mèo ngủ trưa"], ["Eight-Arm Keeper", "Thủ môn tám tay"], ["Ghost Hat Shop", "Tiệm mũ của ma"], ["Snail Bus", "Xe buýt ốc sên"], ["Victory Party", "Tiệc mừng thắng"],
@@ -92,7 +93,13 @@ function findCode(text) {
     ["Two-Faced Clock", "Đồng hồ hai mặt"], ["Shadow Theatre", "Rạp hát bóng"], ["Upside Café", "Quán lộn ngược"], ["Puddle World", "Thế giới vũng nước"], ["Hall of Mirrors", "Nhà gương"],
     ["Sloth Gym", "Phòng gym của lười"], ["Tea for One", "Trà một người"], ["Garden Nap", "Ngủ trưa ngoài vườn"], ["Paint Drying", "Chờ sơn khô"], ["The Longest Picnic", "Buổi picnic dài nhất"],
     ["Sleepy Captain", "Thuyền trưởng mê ngủ"], ["Fish School", "Trường học của cá"], ["Soup at Sea", "Nồi súp trên biển"], ["Coconut Island", "Đảo dừa"], ["Storm Drill", "Diễn tập chống bão"],
-    ["Lost Button", "Cái nút bị mất"], ["Level Zero", "Màn số 0"], ["Loading Snail", "Ốc sên đang tải"], ["Wrong Number", "Nhầm số"], ["Repair Day", "Ngày sửa chữa"]
+    ["Lost Button", "Cái nút bị mất"], ["Level Zero", "Màn số 0"], ["Loading Snail", "Ốc sên đang tải"], ["Wrong Number", "Nhầm số"], ["Repair Day", "Ngày sửa chữa"],
+    ["Night Shift", "Ca trực đêm"], ["Old Bones", "Bộ xương biết vẫy đuôi"], ["The Lady Is Out", "Quý bà đi vắng"], ["Five More Minutes", "Ngủ thêm năm phút"], ["Grand Opening", "Khai mạc triển lãm"],
+    ["First Snow", "Tuyết đầu mùa"], ["Gone Ice Fishing", "Câu cá trên băng"], ["Igloo Kitchen", "Bếp trong lều tuyết"], ["Downhill All the Way", "Dốc tuyết"], ["The Snow Fair", "Hội tuyết"],
+    ["Weightless Breakfast", "Bữa sáng bay lơ lửng"], ["The Lost Helmet", "Mất mũ phi hành"], ["A Visitor from Another Star", "Khách từ sao xa"], ["The Landing Pad", "Bãi đáp"], ["Launch Day", "Ngày phóng tàu"],
+    ["The Front Desk", "Quầy lễ tân"], ["The Lift With Manners", "Thang máy khó tính"], ["Room 13", "Phòng 13"], ["Room Service", "Gọi phục vụ phòng"], ["Checkout Time", "Giờ trả phòng"],
+    ["The Rooster Overslept", "Gà trống ngủ quên"], ["The Carrot Patch", "Luống cà rốt"], ["The Scarecrow's Day Off", "Bù nhìn nghỉ phép"], ["The Cow's Demands", "Cô bò lắm chuyện"], ["The Farm Show", "Hội thi nông trại"],
+    ["Potion Class", "Lớp pha thuốc"], ["Broom Parking", "Bãi đỗ chổi"], ["Invisible Homework", "Bài tập tàng hình"], ["The Teacher Is a Frog", "Thầy giáo hoá ếch"], ["Graduation Day", "Lễ tốt nghiệp"]
   ];
   /* scenes:end */
   /* text:start */
