@@ -1,0 +1,29 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#1c7472;color:#4a2b2f;font:700 1.0625rem/1.5 ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:anywhere}
+main{max-width:34rem;margin:0 auto;padding:16px}
+h1,h2{line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:min(1.625rem,13vw);font-weight:900}
+h2{font-size:1.125rem;font-weight:900}
+p{margin:.5rem 0}
+:focus-visible{outline:4px solid #2b1518;outline-offset:2px;box-shadow:0 0 0 2px #fff}
+
+.link{text-align:center;background:#fff6e6;border:3px solid #4a2b2f;border-radius:28px;margin:12px auto;width:calc(100% - 24px)}
+.brand{font-size:1.25rem;font-weight:900;margin:0}
+#picture{display:block;width:100%;max-width:22rem;height:auto;margin:.25rem auto .75rem}
+#about{font-size:1.125rem;margin:.25rem 0 0}
+#day{display:inline-block;margin:.75rem 0 0;padding:.375rem .875rem;border-radius:1rem;background:#ff3385;color:#2b1518}
+#friend{margin-top:1rem;padding:14px 8px;border-radius:20px;background:#fff;border:2px solid #d9b98c}
+#faces{list-style:none;margin:.5rem auto 0;padding:0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));max-width:24rem;font-size:min(1.625rem,5.8vw);line-height:1.35}
+#faces li{position:relative}
+#more:empty,#status:empty{display:none}
+#more{margin:0}
+#score{display:flex;flex-wrap:wrap;justify-content:center;gap:0 .75rem;margin:.375rem 0 0}
+.stars{color:#a35a00;letter-spacing:.1em}
+.heard{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#buttons{display:grid;gap:.75rem;margin-top:1.25rem}
+.others{display:flex;flex-wrap:wrap;gap:.75rem}
+.others .button{flex:1 1 8rem}
+.button{display:flex;align-items:center;justify-content:center;min-height:3rem;padding:8px 12px;border:2.5px solid #4a2b2f;border-radius:18px;background:#fff;color:#4a2b2f;font:inherit;font-weight:900;text-decoration:none;cursor:pointer}
+.main{min-height:3.375rem;font-size:1.1875rem;background:#ff9736}
+#link{width:100%;min-height:3rem;padding:.5rem;border:2px solid #4a2b2f;border-radius:.75rem;font:inherit;color:inherit;background:#fff}
