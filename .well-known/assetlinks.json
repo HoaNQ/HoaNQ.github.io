@@ -91,6 +91,9 @@
       "namespace": "android_app",
       "package_name": "vn.annam.tiltpaw",
       "sha256_cert_fingerprints": [
+        "B8:07:40:14:8A:38:5E:E1:6E:EF:2B:4E:3D:3D:F9:B9:C8:B6:FA:CF:65:68:4C:67:67:6A:8E:66:7A:DD:CC:FC",
+        "87:42:A5:CD:57:F2:AC:FB:60:99:02:B3:62:28:D6:B4:3E:EE:F3:D0:D2:16:02:3D:F0:25:6E:B3:B7:A6:82:D8",
+        "8A:DD:3A:67:E5:C5:35:47:74:19:93:4D:41:A4:F6:EC:B9:C9:C2:D5:A4:5F:27:CF:94:48:95:2C:FD:6B:65:DA",
         "E8:4E:CD:6A:72:88:F9:94:0C:18:DB:76:96:27:13:B2:B9:AA:CC:1A:CA:1A:D2:A5:33:A0:E1:DB:A4:37:35:62"
       ]
     }
