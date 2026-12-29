@@ -31,6 +31,10 @@
       {
         "appIDs": ["YMEQ25VY2Y.vn.annam.twisko"],
         "components": [{"/": "/twisko/c/*"}]
+      },
+      {
+        "appIDs": ["YMEQ25VY2Y.vn.annam.tiltpaw"],
+        "components": [{"/": "/tiltpaw/c/*"}, {"/": "/tiltpaw/d/*"}]
       }
     ]
   }

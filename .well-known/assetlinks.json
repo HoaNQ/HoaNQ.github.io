@@ -82,5 +82,17 @@
         "7C:5E:1A:FF:47:DB:22:66:60:EE:98:54:EF:34:02:72:AD:44:45:E2:C4:84:F1:AF:3D:08:DC:0A:90:35:1C:AA"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "vn.annam.tiltpaw",
+      "sha256_cert_fingerprints": [
+        "E8:4E:CD:6A:72:88:F9:94:0C:18:DB:76:96:27:13:B2:B9:AA:CC:1A:CA:1A:D2:A5:33:A0:E1:DB:A4:37:35:62"
+      ]
+    }
   }
 ]
